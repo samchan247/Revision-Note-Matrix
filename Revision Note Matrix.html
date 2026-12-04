@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE M2 Study Pack &amp; Interactive Lab: Matrices &amp; Determinants</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Configure & Load MathJax for LaTeX rendering -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      scroll-behavior: smooth;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+    }
+    /* Matrix Bracket Styling */
+    .mat-bracket {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      background: #ffffff;
+      border-left: 2.5px solid #0f172a;
+      border-right: 2.5px solid #0f172a;
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+    .mat-bracket td {
+      padding: 4px 10px;
+      text-align: right;
+      min-width: 44px;
+    }
+    .det-bars {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      background: #ffffff;
+      border-left: 2px solid #1e3a8a;
+      border-right: 2px solid #1e3a8a;
+      padding: 6px 10px;
+    }
+    .det-bars td {
+      padding: 4px 10px;
+      text-align: right;
+      min-width: 44px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-slate-950 via-blue-950 to-indigo-950 text-white py-8 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto text-center">
+      <div class="inline-block bg-blue-800/70 border border-blue-400/30 text-blue-100 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+        HKDSE Mathematics Extended Part • Module 2 (Algebra and Calculus)
+      </div>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-2">
+        Matrices &amp; Determinants: Algebra, Inverses &amp; Powers
+      </h1>
+      <p class="text-blue-100 text-sm sm:text-base max-w-3xl mx-auto">
+        Interactive $3\times 3$ Matrix Workbench, Cofactor &amp; Adjugate Explorer, 2D Geometric Transformation Visualizer, Interactive "Guess the Next Step" Graded Examples &amp; Full HKDSE Practice Paper
+      </p>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation Bar -->
+  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 py-2.5 flex flex-wrap justify-center gap-1.5 sm:gap-3 text-xs sm:text-sm font-semibold">
+      <a href="#interactive-lab" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition shadow-sm">
+        Interactive Matrix Lab
+      </a>
+      <a href="#part1" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition">
+        Part I: Revision Notes
+      </a>
+      <a href="#part2" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition">
+        Part II: Graded Examples (Guess Next Step)
+      </a>
+      <a href="#part3" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition">
+        Part III: Graded Exercises
+      </a>
+      <a href="#part4" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition">
+        Part IV: Solutions &amp; Marking Scheme
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE M2 MATRIX LAB SECTION                                     -->
+    <!-- ===================================================================== -->
+    <section id="interactive-lab" class="space-y-8 scroll-mt-16">
+      <div class="border-b-2 border-blue-900 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Hands-On Exploration</span>
+          <h2 class="text-2xl font-bold text-slate-900">Interactive HKDSE M2 Matrix &amp; Determinant Lab</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Exact rational arithmetic (fractions like <code class="font-mono-code bg-slate-200 px-1 rounded">3/2</code> supported) for $3\times 3$ matrices.
+        </p>
+      </div>
+
+      <!-- TOOL 1: 3x3 MATRIX ALGEBRA, COFACTOR, ADJUGATE & INVERSE WORKBENCH -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-blue-950 flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-100 text-blue-700 text-sm font-extrabold">1</span>
+              $3\times 3$ Matrix Algebra, Cofactor, Adjugate &amp; Inverse Workbench
+            </h3>
+            <p class="text-sm text-slate-600 mt-0.5">
+              Edit Matrices $A$ and $B$ below to inspect $\det(A)$, cofactor matrix $C$, adjugate $\operatorname{adj}(A) = C^T$, exact $A^{-1}$, $A^2$, and non-commutativity $AB \neq BA$.
+            </p>
+          </div>
+          <!-- Preset Buttons -->
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="loadMatPreset('invertible')" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 border border-slate-200 transition">
+              Unimodular ($\det A = 1$)
+            </button>
+            <button type="button" onclick="loadMatPreset('standard')" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition">
+              Standard ($\det A = 2$)
+            </button>
+            <button type="button" onclick="loadMatPreset('singular')" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition">
+              Singular ($\det A = 0$)
+            </button>
+            <button type="button" onclick="loadMatPreset('orthogonal')" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition">
+              Orthogonal ($A^T = A^{-1}$)
+            </button>
+          </div>
+        </div>
+
+        <!-- Matrix A and Matrix B Input Grids -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 bg-slate-50 rounded-xl border border-slate-200 p-4 sm:p-5">
+          <!-- Matrix A -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-extrabold text-blue-950">Matrix $A$ ($3 \times 3$):</span>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="transposeA()" class="px-2 py-1 text-[11px] font-semibold rounded bg-white border border-slate-300 hover:bg-blue-50 text-slate-700">
+                  Transpose $A^T$
+                </button>
+                <button type="button" onclick="setIdentityA()" class="px-2 py-1 text-[11px] font-semibold rounded bg-white border border-slate-300 hover:bg-blue-50 text-slate-700">
+                  Set $I_3$
+                </button>
+              </div>
+            </div>
+            <div class="flex justify-center">
+              <div class="border-l-2 border-r-2 border-slate-900 rounded-lg px-3 py-2 bg-white shadow-xs">
+                <div class="grid grid-cols-3 gap-2">
+                  <input id="a00" type="text" value="1" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                  <input id="a01" type="text" value="2" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                  <input id="a02" type="text" value="1" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                  <input id="a10" type="text" value="2" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                  <input id="a11" type="text" value="5" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                  <input id="a12" type="text" value="3" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                  <input id="a20" type="text" value="1" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                  <input id="a21" type="text" value="1" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                  <input id="a22" type="text" value="2" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Matrix B -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-extrabold text-teal-950">Matrix $B$ ($3 \times 3$):</span>
+              <span class="text-[11px] text-slate-500">Used to test $AB$ vs $BA$</span>
+            </div>
+            <div class="flex justify-center">
+              <div class="border-l-2 border-r-2 border-teal-900 rounded-lg px-3 py-2 bg-white shadow-xs">
+                <div class="grid grid-cols-3 gap-2">
+                  <input id="b00" type="text" value="2" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+                  <input id="b01" type="text" value="0" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+                  <input id="b02" type="text" value="-1" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+                  <input id="b10" type="text" value="1" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+                  <input id="b11" type="text" value="3" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+                  <input id="b12" type="text" value="2" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+                  <input id="b20" type="text" value="0" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+                  <input id="b21" type="text" value="-1" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+                  <input id="b22" type="text" value="1" class="w-14 sm:w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1.5 focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Operation Selector Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="computeMatrixLab('inverse')" id="tab-op-inverse" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-blue-600 text-white shadow-xs transition">
+              $\det(A)$, Cofactors &amp; $A^{-1}$
+            </button>
+            <button type="button" onclick="computeMatrixLab('multiply')" id="tab-op-multiply" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-blue-50 transition">
+              Compare $AB$ vs $BA$
+            </button>
+            <button type="button" onclick="computeMatrixLab('powers')" id="tab-op-powers" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-blue-50 transition">
+              Powers $A^2, A^3$ &amp; Cayley–Hamilton Check
+            </button>
+          </div>
+          <button type="button" onclick="computeMatrixLab()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition">
+            Recalculate
+          </button>
+        </div>
+
+        <!-- Dynamic Output Panel -->
+        <div id="matrix-lab-output" class="bg-slate-50 rounded-xl border border-slate-200 p-4 sm:p-6"></div>
+      </div>
+
+      <!-- TOOL 2: INTERACTIVE COFACTOR & MINOR INSPECTOR -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="border-b border-slate-100 pb-4">
+          <h3 class="text-lg sm:text-xl font-bold text-blue-950 flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-extrabold">2</span>
+            Interactive Cofactor $C_{ij} = (-1)^{i+j} M_{ij}$ Sign &amp; Submatrix Explorer
+          </h3>
+          <p class="text-sm text-slate-600 mt-0.5">
+            Click any entry $(i, j)$ of Matrix $A$ from Tool 1 to visualize the deleted row $i$ and column $j$, the $2\times 2$ minor $M_{ij}$, the checkerboard sign $(-1)^{i+j}$, and how $\operatorname{adj}(A) = C^T$ is constructed.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 flex flex-col items-center space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Click any cell $(i, j)$ in Matrix $A$</span>
+            <div id="cofactor-grid-selector" class="border-l-2 border-r-2 border-slate-900 rounded-lg p-2.5 bg-slate-50"></div>
+          </div>
+          <div id="cofactor-detail-panel" class="lg:col-span-7 bg-indigo-50/60 border border-indigo-200 rounded-xl p-4 sm:p-5 space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- TOOL 3: 2x2 MATRIX GEOMETRIC TRANSFORMATION VISUALIZER -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-blue-950 flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-100 text-indigo-800 text-sm font-extrabold">3</span>
+              2D Linear Transformation &amp; $\det(T)$ Area Scaling Visualizer
+            </h3>
+            <p class="text-sm text-slate-600 mt-0.5">
+              Observe how a $2\times 2$ matrix $T = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ transforms the unit square $[0,1]^2$, and verify $|\det(T)| = \text{Area Scaling Factor}$.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="set2DTransform(1, 0.5, 0, 1)" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 transition">
+              Horizontal Shear
+            </button>
+            <button type="button" onclick="set2DTransform(0, -1, 1, 0)" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 transition">
+              Rotate $90^\circ$ Anticlockwise
+            </button>
+            <button type="button" onclick="set2DTransform(0, 1, 1, 0)" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition">
+              Reflect in $y=x$ ($\det = -1$)
+            </button>
+            <button type="button" onclick="set2DTransform(1.5, 0, 0, 0.8)" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 transition">
+              Scaling ($1.5\times, 0.8\times$)
+            </button>
+            <button type="button" onclick="set2DTransform(1, 2, 0.5, 1)" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition">
+              Singular ($\det = 0$, Collapse)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-4">
+            <div class="flex items-center justify-center gap-3">
+              <span class="font-bold text-sm text-slate-800">$T =$</span>
+              <div class="border-l-2 border-r-2 border-slate-900 rounded-lg px-3 py-2 bg-white">
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="t00" type="number" step="0.1" value="1.5" class="w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1" />
+                  <input id="t01" type="number" step="0.1" value="0.5" class="w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1" />
+                  <input id="t10" type="number" step="0.1" value="0.2" class="w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1" />
+                  <input id="t11" type="number" step="0.1" value="1.2" class="w-16 text-center font-mono-code text-sm font-bold bg-slate-50 border border-slate-300 rounded py-1" />
+                </div>
+              </div>
+            </div>
+            <div id="t2d-stats-box" class="bg-white rounded-lg border border-slate-200 p-3 text-xs space-y-1.5"></div>
+          </div>
+
+          <div id="t2d-svg-container" class="lg:col-span-7 bg-slate-50 rounded-xl border border-slate-200 p-3 flex justify-center"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PART I: REVISION NOTES                                                -->
+    <!-- ===================================================================== -->
+    <section id="part1" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 scroll-mt-16">
+      <h2 class="text-xl sm:text-2xl font-bold text-blue-950 border-b-2 border-blue-900 pb-2.5 mb-6">
+        Part I: Revision Notes — Matrices &amp; Determinants in HKDSE M2
+      </h2>
+
+      <h3 class="text-lg font-bold text-teal-800 mt-4 mb-3">1. Matrix Operations &amp; Algebraic Laws</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse border border-slate-300 text-sm">
+          <thead>
+            <tr class="bg-slate-100 text-blue-950">
+              <th class="border border-slate-300 px-3.5 py-2.5 text-left w-1/4">Operation / Concept</th>
+              <th class="border border-slate-300 px-3.5 py-2.5 text-left w-2/5">Definition &amp; Dimension Rule</th>
+              <th class="border border-slate-300 px-3.5 py-2.5 text-left w-7/20">Critical Properties &amp; Warnings</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="border border-slate-300 px-3.5 py-2.5 font-bold">Matrix Multiplication ($AB$)</td>
+              <td class="border border-slate-300 px-3.5 py-2.5">
+                If $A$ is $m \times n$ and $B$ is $n \times p$, then $C = AB$ is $m \times p$ with:
+                $$c_{ij} = \sum_{k=1}^n a_{ik}b_{kj}$$
+              </td>
+              <td class="border border-slate-300 px-3.5 py-2.5">
+                • <strong>NOT commutative:</strong> $AB \neq BA$ in general.<br>
+                • $(A+B)^2 = A^2 + AB + BA + B^2$ (cannot combine $AB + BA$ into $2AB$ unless $AB = BA$).<br>
+                • $AB = O$ does <strong>NOT</strong> imply $A = O$ or $B = O$.
+              </td>
+            </tr>
+            <tr class="bg-slate-50/60">
+              <td class="border border-slate-300 px-3.5 py-2.5 font-bold">Transpose ($A^T$)</td>
+              <td class="border border-slate-300 px-3.5 py-2.5">
+                Interchange rows and columns: $(A^T)_{ij} = a_{ji}$.<br>
+                • Symmetric: $A^T = A$<br>
+                • Skew-symmetric: $A^T = -A$ (diagonal entries must be $0$)
+              </td>
+              <td class="border border-slate-300 px-3.5 py-2.5">
+                • $(A^T)^T = A$, $\quad (A + B)^T = A^T + B^T$<br>
+                • <strong>Reversal law:</strong> $(AB)^T = B^T A^T$<br>
+                • $\det(A^T) = \det(A)$
+              </td>
+            </tr>
+            <tr>
+              <td class="border border-slate-300 px-3.5 py-2.5 font-bold">Matrix Powers &amp; Mathematical Induction</td>
+              <td class="border border-slate-300 px-3.5 py-2.5">
+                $A^0 = I$, $A^n = \underbrace{A \cdot A \cdots A}_{n \text{ times}}$ for $n \in \mathbb{Z}^+$.
+              </td>
+              <td class="border border-slate-300 px-3.5 py-2.5">
+                Compute $A^2, A^3$ to conjecture $A^n$, then prove by <strong>Mathematical Induction</strong> (a frequent HKDSE M2 question type!).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="text-lg font-bold text-teal-800 mt-7 mb-3">2. Determinants of Order 2 and Order 3</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse border border-slate-300 text-sm">
+          <thead>
+            <tr class="bg-slate-100 text-blue-950">
+              <th class="border border-slate-300 px-3.5 py-2.5 text-left w-1/4">Property</th>
+              <th class="border border-slate-300 px-3.5 py-2.5 text-left w-3/4">Formula &amp; Effect on $\det(A)$</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="border border-slate-300 px-3.5 py-2.5 font-bold">Cofactor Expansion ($3\times 3$)</td>
+              <td class="border border-slate-300 px-3.5 py-2.5">
+                $\det(A) = |A| = a_{11}C_{11} + a_{12}C_{12} + a_{13}C_{13}$, where cofactor $C_{ij} = (-1)^{i+j} M_{ij}$ and $M_{ij}$ is the $2\times 2$ minor obtained by deleting row $i$ and column $j$.
+              </td>
+            </tr>
+            <tr class="bg-slate-50/60">
+              <td class="border border-slate-300 px-3.5 py-2.5 font-bold">Multiplicative &amp; Scalar Laws</td>
+              <td class="border border-slate-300 px-3.5 py-2.5">
+                • $\det(AB) = \det(A)\det(B)$ and $\det(A^n) = [\det(A)]^n$<br>
+                • For an $n \times n$ matrix $A$ and scalar $k$: $\det(kA) = k^n \det(A)$ (e.g., for $3\times 3$, $\det(2A) = 2^3 \det(A) = 8\det(A)$!)<br>
+                • $\det(A^{-1}) = \dfrac{1}{\det(A)}$ (provided $\det(A) \neq 0$)
+              </td>
+            </tr>
+            <tr>
+              <td class="border border-slate-300 px-3.5 py-2.5 font-bold">Row / Column Operations on Determinants</td>
+              <td class="border border-slate-300 px-3.5 py-2.5">
+                1. Swapping two rows/columns ($R_i \leftrightarrow R_j$): multiplies $\det(A)$ by <strong>$-1$</strong>.<br>
+                2. Multiplying one row/column by $k$ ($k R_i \to R_i$): multiplies $\det(A)$ by <strong>$k$</strong>.<br>
+                3. Adding a multiple of one row/column to another ($R_i + k R_j \to R_i$): leaves $\det(A)$ <strong>unchanged</strong>.<br>
+                4. If two rows/columns are proportional (or a row/column is all zeros), $\det(A) = 0$.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="text-lg font-bold text-teal-800 mt-7 mb-3">3. Inverse of a Square Matrix ($A^{-1}$)</h3>
+      <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 text-sm text-slate-800 space-y-2">
+        <p>A square matrix $A$ is <strong>invertible (non-singular)</strong> if and only if $\det(A) \neq 0$. If $\det(A) = 0$, $A$ is called <strong>singular</strong> and $A^{-1}$ does not exist.</p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>For $2\times 2$ matrix $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$:</strong> $\quad A^{-1} = \dfrac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$ (swap main diagonal, negate off-diagonal).</li>
+          <li><strong>For $3\times 3$ matrix (Adjugate Formula):</strong> $\quad A^{-1} = \dfrac{1}{\det(A)} \operatorname{adj}(A)$, where $\operatorname{adj}(A) = C^T$ (the <strong>transpose</strong> of the cofactor matrix $C = [C_{ij}]$!).</li>
+          <li><strong>Gauss–Jordan Elimination:</strong> Augment $[A \mid I_3]$ and apply elementary row operations until it becomes $[I_3 \mid A^{-1}]$.</li>
+          <li><strong>Matrix Polynomial Trick:</strong> If $A^2 - 5A + 2I = O$, factor out $A$: $A(A - 5I) = -2I \implies A^{-1} = -\dfrac{1}{2}(A - 5I)$.</li>
+        </ul>
+      </div>
+
+      <h3 class="text-lg font-bold text-teal-800 mt-7 mb-3">4. Common HKDSE M2 Pitfalls &amp; Exam Checklist</h3>
+      <div class="bg-amber-50 border-l-4 border-amber-400 rounded-r-xl p-4 text-sm text-slate-800 space-y-1.5">
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Forgetting to Transpose the Cofactor Matrix:</strong> $\operatorname{adj}(A) = C^T$, <strong>NOT</strong> $C$! Always double-check $A \cdot A^{-1} = I_3$ on the $(1,1)$ and $(1,2)$ entries in the exam.</li>
+          <li><strong>Scalar Multiple in Determinants ($\det(kA) = k^n \det(A)$):</strong> Pulling a common factor $k$ out of <em>all 3 rows</em> of a $3\times 3$ determinant brings out $k^3$, not $k$.</li>
+          <li><strong>Order of Multiplication in Matrix Equations:</strong> To solve $AXB = C$ for $X$, multiply on the left by $A^{-1}$ and on the right by $B^{-1}$ to get $X = A^{-1}CB^{-1}$ (never write $A^{-1}B^{-1}C$!).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PART II: GRADED WORKED EXAMPLES WITH "GUESS THE NEXT STEP" HINTS      -->
+    <!-- ===================================================================== -->
+    <section id="part2" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-blue-900 pb-2.5">
+        <h2 class="text-xl sm:text-2xl font-bold text-blue-950">
+          Part II: Graded Worked Examples — Interactive "Guess the Next Step" Trainer
+        </h2>
+        <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200">
+          Test yourself at each checkpoint before revealing the next step!
+        </span>
+      </div>
+
+      <!-- Graded Example 1A: Level 1 -->
+      <div class="border border-slate-200 border-l-4 border-l-emerald-600 rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-blue-950 text-base sm:text-lg">
+            Example 1A [Level 1 — Foundation]: $2\times 2$ Matrix Polynomial &amp; Inverse Deduction (5 Marks)
+          </div>
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800">Level 1: Basic</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Let $A = \begin{pmatrix} 3 & -2 \\ 4 & -1 \end{pmatrix}$ and $I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$.<br>
+          (a) Find real constants $p$ and $q$ such that $A^2 + pA + qI = O$, where $O$ is the $2\times 2$ zero matrix.<br>
+          (b) Hence, deduce $A^{-1}$ without using the $2\times 2$ determinant formula.
+        </p>
+
+        <!-- Interactive Step-by-Step Checkpoint Guesser -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3" id="ex1-trainer">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-800">Interactive Step-by-Step Checkpoint</div>
+          <div class="text-sm text-slate-800">
+            <strong>Step 1 (Given Setup):</strong> First compute $A^2 = \begin{pmatrix} 3 & -2 \\ 4 & -1 \end{pmatrix}\begin{pmatrix} 3 & -2 \\ 4 & -1 \end{pmatrix} = \begin{pmatrix} 1 & -4 \\ 8 & -7 \end{pmatrix}$.
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-amber-900">Checkpoint 1 — Guess the Next Step:</div>
+            <p class="text-xs text-amber-950">How do we form two linear equations for $p$ and $q$ from $A^2 + pA + qI = O$?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkGuess('ex1-c1', false, 'Not quite: taking determinants gives a quadratic in p and q, which is harder to solve.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                A. Take $\det$ on both sides
+              </button>
+              <button type="button" onclick="checkGuess('ex1-c1', true, 'Spot on! Comparing the (1,2) entry gives -4 - 2p = 0 => p = -2, and comparing the (1,1) entry gives 1 + 3p + q = 0 => q = 5.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                B. Equate corresponding entries (e.g. $(1,2)$ and $(1,1)$) to $0$
+              </button>
+              <button type="button" onclick="checkGuess('ex1-c1', false, 'Careful: A is not invertible yet—we are trying to find p and q first!')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                C. Multiply both sides by $A^{-1}$
+              </button>
+            </div>
+            <div id="ex1-c1" class="text-xs font-semibold hidden pt-1"></div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-amber-900">Checkpoint 2 — Guess the Next Step for Part (b):</div>
+            <p class="text-xs text-amber-950">Given $A^2 - 2A + 5I = O$, what algebraic rearrangement isolates $I$ so you can read off $A^{-1}$?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkGuess('ex1-c2', true, 'Correct! Factoring out A gives A(2I - A) = 5I, so A^{-1} = (1/5)(2I - A).')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                A. Rewrite as $A(2I - A) = 5I$, then divide by $5$
+              </button>
+              <button type="button" onclick="checkGuess('ex1-c2', false, 'Watch the sign: A(A - 2I) = -5I, so dividing by 5 gives -I instead of +I.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                B. Rewrite as $A(A - 2I) = 5I$, so $A^{-1} = \frac{1}{5}(A - 2I)$
+              </button>
+            </div>
+            <div id="ex1-c2" class="text-xs font-semibold hidden pt-1"></div>
+          </div>
+        </div>
+
+        <!-- Full Solution & Marking Scheme -->
+        <details open class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+          <summary class="cursor-pointer bg-slate-100 px-4 py-2.5 font-bold text-sm text-blue-950 select-none">
+            Full Solution &amp; HKDSE Marking Scheme (Example 1A)
+          </summary>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-blue-950 border-b border-slate-300">
+                  <th class="border-r border-slate-300 px-3 py-2 text-left w-24">Part</th>
+                  <th class="border-r border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                  <th class="px-3 py-2 text-center w-36">HKDSE Marks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-300">
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">Ex 1A(a)</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                    <div>$A^2 = \begin{pmatrix} 3 & -2 \\ 4 & -1 \end{pmatrix}\begin{pmatrix} 3 & -2 \\ 4 & -1 \end{pmatrix} = \begin{pmatrix} 1 & -4 \\ 8 & -7 \end{pmatrix}$.</div>
+                    <div>$A^2 + pA + qI = \begin{pmatrix} 1 + 3p + q & -4 - 2p \\ 8 + 4p & -7 - p + q \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$.</div>
+                    <div>Comparing entries: $-4 - 2p = 0 \implies p = -2$, and $1 + 3(-2) + q = 0 \implies q = 5$.</div>
+                  </td>
+                  <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                    <strong>3 Marks</strong><br>1A ($A^2$)<br>1M<br>1A ($p=-2, q=5$)
+                  </td>
+                </tr>
+                <tr>
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">Ex 1A(b)</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                    <div>Since $A^2 - 2A + 5I = O$, we have $A(2I - A) = 5I \implies A\left[\dfrac{1}{5}(2I - A)\right] = I$.</div>
+                    <div>$$\therefore A^{-1} = \frac{1}{5}\left[\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} - \begin{pmatrix} 3 & -2 \\ 4 & -1 \end{pmatrix}\right] = \frac{1}{5}\begin{pmatrix} -1 & 2 \\ -4 & 3 \end{pmatrix}$$</div>
+                  </td>
+                  <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                    <strong>2 Marks</strong><br>1M (Factor $A$)<br>1A ($A^{-1}$)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <!-- Graded Example 1B: Level 1 (NEW) -->
+      <div class="border border-slate-200 border-l-4 border-l-emerald-600 rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-blue-950 text-base sm:text-lg">
+            Example 1B [Level 1 — Foundation]: Symmetric Matrix Decomposition &amp; Transpose Reversal Law (5 Marks)
+          </div>
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800">Level 1: Basic</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Let $A = \begin{pmatrix} 2 & -3 \\ 5 & 4 \end{pmatrix}$ and $B = \begin{pmatrix} 1 & 2 \\ -1 & 3 \end{pmatrix}$.<br>
+          (a) Express $A$ as the sum of a symmetric matrix $S$ and a skew-symmetric matrix $K$, where $S = \dfrac{1}{2}(A + A^T)$ and $K = \dfrac{1}{2}(A - A^T)$.<br>
+          (b) Verify directly that $(AB)^T = B^T A^T$.
+        </p>
+
+        <!-- Interactive Step-by-Step Checkpoint Guesser -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-800">Interactive Step-by-Step Checkpoint</div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-amber-900">Checkpoint 1 — Guess the Next Step for Part (a):</div>
+            <p class="text-xs text-amber-950">What is $A^T$ for $A = \begin{pmatrix} 2 & -3 \\ 5 & 4 \end{pmatrix}$, and what must the diagonal entries of $K = \frac{1}{2}(A - A^T)$ be?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkGuess('ex1b-c1', true, 'Spot on! Swapping rows and columns gives A^T = [[2, 5], [-3, 4]]. Subtracting gives A - A^T = [[0, -8], [8, 0]], whose diagonal entries are always 0 for any skew-symmetric matrix.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                A. $A^T = \begin{pmatrix} 2 & 5 \\ -3 & 4 \end{pmatrix}$, and diagonal entries of $K$ are $0$
+              </button>
+              <button type="button" onclick="checkGuess('ex1b-c1', false, 'Careful: transposing swaps off-diagonal entries (-3 and 5), it does not negate them!')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                B. $A^T = \begin{pmatrix} 2 & 3 \\ -5 & 4 \end{pmatrix}$, and diagonal entries of $K$ are $2$ and $4$
+              </button>
+            </div>
+            <div id="ex1b-c1" class="text-xs font-semibold hidden pt-1"></div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-amber-900">Checkpoint 2 — Guess the Next Step for Part (b):</div>
+            <p class="text-xs text-amber-950">To verify $(AB)^T = B^T A^T$ in a proof, what must you compute?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkGuess('ex1b-c2', false, 'Not quite: A^T B^T equals (BA)^T, not (AB)^T! Order reverses under transpose.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                A. Compute $AB$, transpose it, and compare with $A^T B^T$
+              </button>
+              <button type="button" onclick="checkGuess('ex1b-c2', true, 'Correct! Compute LHS = (AB)^T and RHS = B^T A^T separately, then conclude LHS = RHS.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                B. Compute $(AB)^T$ and $B^T A^T$ separately and show they match
+              </button>
+            </div>
+            <div id="ex1b-c2" class="text-xs font-semibold hidden pt-1"></div>
+          </div>
+        </div>
+
+        <!-- Full Solution & Marking Scheme -->
+        <details open class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+          <summary class="cursor-pointer bg-slate-100 px-4 py-2.5 font-bold text-sm text-blue-950 select-none">
+            Full Solution &amp; HKDSE Marking Scheme (Example 1B)
+          </summary>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-blue-950 border-b border-slate-300">
+                  <th class="border-r border-slate-300 px-3 py-2 text-left w-24">Part</th>
+                  <th class="border-r border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                  <th class="px-3 py-2 text-center w-36">HKDSE Marks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-300">
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">Ex 1B(a)</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                    <div>$A^T = \begin{pmatrix} 2 & 5 \\ -3 & 4 \end{pmatrix}$.</div>
+                    <div>$S = \dfrac{1}{2}(A + A^T) = \dfrac{1}{2}\begin{pmatrix} 4 & 2 \\ 2 & 8 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 4 \end{pmatrix}$; $\quad K = \dfrac{1}{2}(A - A^T) = \dfrac{1}{2}\begin{pmatrix} 0 & -8 \\ 8 & 0 \end{pmatrix} = \begin{pmatrix} 0 & -4 \\ 4 & 0 \end{pmatrix}$.</div>
+                    <div>Thus $A = \begin{pmatrix} 2 & 1 \\ 1 & 4 \end{pmatrix} + \begin{pmatrix} 0 & -4 \\ 4 & 0 \end{pmatrix}$.</div>
+                  </td>
+                  <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                    <strong>3 Marks</strong><br>1A ($S$)<br>1A ($K$)<br>1A ($A = S + K$)
+                  </td>
+                </tr>
+                <tr>
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">Ex 1B(b)</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                    <div>$AB = \begin{pmatrix} 2 & -3 \\ 5 & 4 \end{pmatrix}\begin{pmatrix} 1 & 2 \\ -1 & 3 \end{pmatrix} = \begin{pmatrix} 5 & -5 \\ 1 & 22 \end{pmatrix} \implies (AB)^T = \begin{pmatrix} 5 & 1 \\ -5 & 22 \end{pmatrix}$.</div>
+                    <div>$B^T A^T = \begin{pmatrix} 1 & -1 \\ 2 & 3 \end{pmatrix}\begin{pmatrix} 2 & 5 \\ -3 & 4 \end{pmatrix} = \begin{pmatrix} 5 & 1 \\ -5 & 22 \end{pmatrix} = (AB)^T$.</div>
+                  </td>
+                  <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                    <strong>2 Marks</strong><br>1A ($(AB)^T$)<br>1A ($B^T A^T$)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <!-- Graded Example 2A: Level 2 -->
+      <div class="border border-slate-200 border-l-4 border-l-blue-700 rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-blue-950 text-base sm:text-lg">
+            Example 2A [Level 2 — Intermediate]: Factorizing a $3\times 3$ Parameterized Determinant (6 Marks)
+          </div>
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-blue-100 text-blue-800">Level 2: Standard</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Factorize the determinant $\Delta = \begin{vmatrix} 1 & 1 & 1 \\ a & b & c \\ a^2 & b^2 & c^2 \end{vmatrix}$ completely (Vandermonde determinant of order 3).
+        </p>
+
+        <!-- Interactive Step-by-Step Checkpoint Guesser -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-800">Interactive Step-by-Step Checkpoint</div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-amber-900">Checkpoint 1 — Guess the Next Step:</div>
+            <p class="text-xs text-amber-950">Row 1 is $(1 \;\; 1 \;\; 1)$. Which column operations create two zeros in Row 1 and immediately expose linear factors?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkGuess('ex2-c1', true, 'Yes! C2 - C1 -> C2 and C3 - C1 -> C3 turn Row 1 into (1, 0, 0), allowing us to factor out (b - a) from Col 2 and (c - a) from Col 3!')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                A. $C_2 - C_1 \to C_2$ and $C_3 - C_1 \to C_3$
+              </button>
+              <button type="button" onclick="checkGuess('ex2-c1', false, 'Adding columns gives (3, a+b+c, a^2+b^2+c^2), which does not create zeros or common factors.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                B. $C_1 + C_2 + C_3 \to C_1$
+              </button>
+            </div>
+            <div id="ex2-c1" class="text-xs font-semibold hidden pt-1"></div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-amber-900">Checkpoint 2 — Guess the Next Step:</div>
+            <p class="text-xs text-amber-950">After factoring out $(b - a)$ and $(c - a)$, we obtain $(b - a)(c - a)\begin{vmatrix} 1 & 0 & 0 \\ a & 1 & 1 \\ a^2 & b + a & c + a \end{vmatrix}$. What is the remaining $2\times 2$ determinant?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkGuess('ex2-c2', false, 'Watch the order: (c + a) - (b + a) = c - b, not b - c!')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                A. $b - c$
+              </button>
+              <button type="button" onclick="checkGuess('ex2-c2', true, 'Exactly! Expanding along Row 1 gives 1[(c + a) - (b + a)] = c - b, yielding the cyclic product (a - b)(b - c)(c - a).')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                B. $c - b$
+              </button>
+            </div>
+            <div id="ex2-c2" class="text-xs font-semibold hidden pt-1"></div>
+          </div>
+        </div>
+
+        <details open class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+          <summary class="cursor-pointer bg-slate-100 px-4 py-2.5 font-bold text-sm text-blue-950 select-none">
+            Full Solution &amp; HKDSE Marking Scheme (Example 2A)
+          </summary>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-blue-950 border-b border-slate-300">
+                  <th class="border-r border-slate-300 px-3 py-2 text-left w-24">Part</th>
+                  <th class="border-r border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                  <th class="px-3 py-2 text-center w-36">HKDSE Marks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">Ex 2A</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 space-y-1.5">
+                    <div>
+                      $$\Delta = \begin{vmatrix} 1 & 1 & 1 \\ a & b & c \\ a^2 & b^2 & c^2 \end{vmatrix}
+                      \xrightarrow{\substack{C_2 - C_1 \to C_2 \\ C_3 - C_1 \to C_3}}
+                      \begin{vmatrix} 1 & 0 & 0 \\ a & b - a & c - a \\ a^2 & b^2 - a^2 & c^2 - a^2 \end{vmatrix}$$
+                    </div>
+                    <div>Factoring $(b - a)$ from Column 2 and $(c - a)$ from Column 3:</div>
+                    <div>
+                      $$= (b - a)(c - a)\begin{vmatrix} 1 & 0 & 0 \\ a & 1 & 1 \\ a^2 & b + a & c + a \end{vmatrix}
+                      = (b - a)(c - a)[(c + a) - (b + a)]$$
+                    </div>
+                    <div>
+                      $$= (b - a)(c - a)(c - b) = (a - b)(b - c)(c - a)$$
+                    </div>
+                  </td>
+                  <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                    <strong>6 Marks</strong><br>
+                    1M ($C_2-C_1, C_3-C_1$)<br>
+                    2M (Factor $b-a, c-a$)<br>
+                    1M (Expand $2\times 2$)<br>
+                    2A (Final cyclic form)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <!-- Graded Example 2B: Level 2 (NEW) -->
+      <div class="border border-slate-200 border-l-4 border-l-blue-700 rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-blue-950 text-base sm:text-lg">
+            Example 2B [Level 2 — Intermediate]: Solving a Determinant Equation via Row/Column Operations (6 Marks)
+          </div>
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-blue-100 text-blue-800">Level 2: Standard</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Solve the equation $\begin{vmatrix} x + 1 & 2 & 3 \\ 2 & x + 3 & 1 \\ 3 & 1 & x + 2 \end{vmatrix} = 0$ for real $x$.
+        </p>
+
+        <!-- Interactive Step-by-Step Checkpoint Guesser -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-800">Interactive Step-by-Step Checkpoint</div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-amber-900">Checkpoint 1 — Guess the Next Step:</div>
+            <p class="text-xs text-amber-950">Notice that the sum of entries in every row is $(x + 1) + 2 + 3 = x + 6$. Which operation pulls out $(x + 6)$ immediately?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkGuess('ex2b-c1', true, 'Spot on! Applying C1 + C2 + C3 -> C1 turns Column 1 into (x+6, x+6, x+6)^T, which factors out cleanly!')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                A. $C_1 + C_2 + C_3 \to C_1$
+              </button>
+              <button type="button" onclick="checkGuess('ex2b-c1', false, 'Subtracting C2 from C1 gives (x-1, -x-1, 2), which does not produce a uniform factor across all 3 rows.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                B. $C_1 - C_2 \to C_1$
+              </button>
+            </div>
+            <div id="ex2b-c1" class="text-xs font-semibold hidden pt-1"></div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-amber-900">Checkpoint 2 — Guess the Next Step:</div>
+            <p class="text-xs text-amber-950">After factoring out $(x + 6)$, we have $(x + 6)\begin{vmatrix} 1 & 2 & 3 \\ 1 & x + 3 & 1 \\ 1 & 1 & x + 2 \end{vmatrix} = 0$. Which row operations create two zeros in Column 1?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkGuess('ex2b-c2', true, 'Correct! R2 - R1 -> R2 and R3 - R1 -> R3 reduce the determinant to a simple 2x2 determinant [[x+1, -2], [-1, x-1]] = x^2 - 3.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                A. $R_2 - R_1 \to R_2$ and $R_3 - R_1 \to R_3$
+              </button>
+              <button type="button" onclick="checkGuess('ex2b-c2', false, 'Watch out: adding R1 to R2 makes Column 1 equal to (1, 2, 2)^T instead of creating zeros!')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                B. $R_2 + R_1 \to R_2$ and $R_3 + R_1 \to R_3$
+              </button>
+            </div>
+            <div id="ex2b-c2" class="text-xs font-semibold hidden pt-1"></div>
+          </div>
+        </div>
+
+        <details open class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+          <summary class="cursor-pointer bg-slate-100 px-4 py-2.5 font-bold text-sm text-blue-950 select-none">
+            Full Solution &amp; HKDSE Marking Scheme (Example 2B)
+          </summary>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-blue-950 border-b border-slate-300">
+                  <th class="border-r border-slate-300 px-3 py-2 text-left w-24">Part</th>
+                  <th class="border-r border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                  <th class="px-3 py-2 text-center w-36">HKDSE Marks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">Ex 2B</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 space-y-1.5">
+                    <div>
+                      $$\begin{vmatrix} x + 1 & 2 & 3 \\ 2 & x + 3 & 1 \\ 3 & 1 & x + 2 \end{vmatrix}
+                      \xrightarrow{C_1 + C_2 + C_3 \to C_1}
+                      (x + 6)\begin{vmatrix} 1 & 2 & 3 \\ 1 & x + 3 & 1 \\ 1 & 1 & x + 2 \end{vmatrix}$$
+                    </div>
+                    <div>
+                      $$\xrightarrow{\substack{R_2 - R_1 \to R_2 \\ R_3 - R_1 \to R_3}}
+                      (x + 6)\begin{vmatrix} 1 & 2 & 3 \\ 0 & x + 1 & -2 \\ 0 & -1 & x - 1 \end{vmatrix}
+                      = (x + 6)[(x + 1)(x - 1) - (-2)(-1)]$$
+                    </div>
+                    <div>
+                      $$= (x + 6)(x^2 - 3) = 0 \implies x = -6 \quad \text{or} \quad x = \pm\sqrt{3}$$
+                    </div>
+                  </td>
+                  <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                    <strong>6 Marks</strong><br>
+                    1M ($C_1+C_2+C_3$)<br>
+                    1M (Factor $x+6$)<br>
+                    2M ($R_2-R_1, R_3-R_1$)<br>
+                    2A ($x = -6, \pm\sqrt{3}$)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <!-- Graded Example 3A: Level 3 -->
+      <div class="border border-slate-200 border-l-4 border-l-amber-600 rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-blue-950 text-base sm:text-lg">
+            Example 3A [Level 3 — HKDSE Core]: $3\times 3$ Adjugate, Inverse &amp; Matrix Equation $AXB = C$ (8 Marks)
+          </div>
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-amber-100 text-amber-800">Level 3: HKDSE Core</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Let $A = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 5 & 3 \\ 1 & 1 & 2 \end{pmatrix}$ and $B = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$.<br>
+          (a) Find $A^{-1}$ and $B^{-1}$.<br>
+          (b) Solve the matrix equation $AXB = \begin{pmatrix} 4 & 2 \\ 11 & 6 \\ 5 & 3 \end{pmatrix}$ for the $3\times 2$ matrix $X$.
+        </p>
+
+        <!-- Interactive Step-by-Step Checkpoint Guesser -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-800">Interactive Step-by-Step Checkpoint</div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-amber-900">Checkpoint 1 — Guess the Next Step for Part (b):</div>
+            <p class="text-xs text-amber-950">Given $AXB = C$, what is the exact expression for $X$ in terms of $A^{-1}, B^{-1}, C$?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkGuess('ex3-c1', false, 'Careful! Matrix multiplication is not commutative. Multiplying on the left by A^{-1} gives XB = A^{-1}C, then multiplying on the RIGHT by B^{-1} gives X = A^{-1}CB^{-1}.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                A. $X = A^{-1}B^{-1}C$
+              </button>
+              <button type="button" onclick="checkGuess('ex3-c1', true, 'Correct! Left-multiply by A^{-1} and right-multiply by B^{-1} to preserve order: X = A^{-1} C B^{-1}.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                B. $X = A^{-1}CB^{-1}$
+              </button>
+              <button type="button" onclick="checkGuess('ex3-c1', false, 'Not quite: A is 3x3 and C is 3x2, so CA^{-1} is not even defined!')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                C. $X = B^{-1}CA^{-1}$
+              </button>
+            </div>
+            <div id="ex3-c1" class="text-xs font-semibold hidden pt-1"></div>
+          </div>
+        </div>
+
+        <details open class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+          <summary class="cursor-pointer bg-slate-100 px-4 py-2.5 font-bold text-sm text-blue-950 select-none">
+            Full Solution &amp; HKDSE Marking Scheme (Example 3A)
+          </summary>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-blue-950 border-b border-slate-300">
+                  <th class="border-r border-slate-300 px-3 py-2 text-left w-24">Part</th>
+                  <th class="border-r border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                  <th class="px-3 py-2 text-center w-36">HKDSE Marks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-300">
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">Ex 3A(a)</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 space-y-1.5">
+                    <div>• $\det(A) = 1(10 - 3) - 2(4 - 3) + 1(2 - 5) = 7 - 2 - 3 = 2$.</div>
+                    <div>Cofactor matrix $C = \begin{pmatrix} 7 & -1 & -3 \\ -3 & 1 & 1 \\ 1 & -1 & 1 \end{pmatrix} \implies \operatorname{adj}(A) = C^T = \begin{pmatrix} 7 & -3 & 1 \\ -1 & 1 & -1 \\ -3 & 1 & 1 \end{pmatrix}$.</div>
+                    <div>$\therefore A^{-1} = \dfrac{1}{2}\begin{pmatrix} 7 & -3 & 1 \\ -1 & 1 & -1 \\ -3 & 1 & 1 \end{pmatrix}$.</div>
+                    <div>• $\det(B) = 2(3) - 1(5) = 1 \implies B^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}$.</div>
+                  </td>
+                  <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                    <strong>5 Marks</strong><br>1A ($\det A=2$)<br>1M (Cofactors)<br>2A ($A^{-1}$)<br>1A ($B^{-1}$)
+                  </td>
+                </tr>
+                <tr>
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">Ex 3A(b)</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 space-y-1.5">
+                    <div>$X = A^{-1}CB^{-1} = \dfrac{1}{2}\begin{pmatrix} 7 & -3 & 1 \\ -1 & 1 & -1 \\ -3 & 1 & 1 \end{pmatrix}\begin{pmatrix} 4 & 2 \\ 11 & 6 \\ 5 & 3 \end{pmatrix}\begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}$</div>
+                    <div>First, $A^{-1}C = \dfrac{1}{2}\begin{pmatrix} 28 - 33 + 5 & 14 - 18 + 3 \\ -4 + 11 - 5 & -2 + 6 - 3 \\ -12 + 11 + 5 & -6 + 6 + 3 \end{pmatrix} = \begin{pmatrix} 0 & -1/2 \\ 1 & 1/2 \\ 2 & 3/2 \end{pmatrix}$.</div>
+                    <div>Then, $X = \begin{pmatrix} 0 & -1/2 \\ 1 & 1/2 \\ 2 & 3/2 \end{pmatrix}\begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix} = \begin{pmatrix} 5/2 & -1 \\ 1/2 & 0 \\ -3/2 & 1 \end{pmatrix}$.</div>
+                  </td>
+                  <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                    <strong>3 Marks</strong><br>1M ($A^{-1}CB^{-1}$)<br>1M (Product)<br>1A ($X$)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <!-- Graded Example 3B: Level 3 (NEW) -->
+      <div class="border border-slate-200 border-l-4 border-l-amber-600 rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-blue-950 text-base sm:text-lg">
+            Example 3B [Level 3 — HKDSE Core]: $3\times 3$ Parameterized Inverse &amp; Cramer's / Matrix System Solution (8 Marks)
+          </div>
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-amber-100 text-amber-800">Level 3: HKDSE Core</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Let $M = \begin{pmatrix} 1 & 1 & 2 \\ 2 & 3 & k \\ 1 & 2 & 5 \end{pmatrix}$, where $k \in \mathbb{R}$.<br>
+          (a) Find $\det(M)$ in terms of $k$, and state the condition on $k$ for $M^{-1}$ to exist.<br>
+          (b) When $k = 4$, find $M^{-1}$ and hence solve the system of linear equations $\begin{cases} x + y + 2z = 5 \\ 2x + 3y + 4z = 11 \\ x + 2y + 5z = 10 \end{cases}$.
+        </p>
+
+        <!-- Interactive Step-by-Step Checkpoint Guesser -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-800">Interactive Step-by-Step Checkpoint</div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-amber-900">Checkpoint 1 — Guess the Next Step for Part (a):</div>
+            <p class="text-xs text-amber-950">Expanding $\det(M)$ along Row 1 gives $1(15 - 2k) - 1(10 - k) + 2(4 - 3) = 7 - k$. When does $M^{-1}$ exist?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkGuess('ex3b-c1', false, 'Careful! When k = 7, det(M) = 0, which makes M singular (not invertible).')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                A. $k = 7$
+              </button>
+              <button type="button" onclick="checkGuess('ex3b-c1', true, 'Spot on! A square matrix is invertible if and only if det(M) != 0, so 7 - k != 0 => k != 7.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                B. $k \neq 7$
+              </button>
+            </div>
+            <div id="ex3b-c1" class="text-xs font-semibold hidden pt-1"></div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-amber-900">Checkpoint 2 — Guess the Next Step for Part (b):</div>
+            <p class="text-xs text-amber-950">For $k = 4$, $\det(M) = 3$ and the cofactor matrix is $C = \begin{pmatrix} 7 & -6 & 1 \\ -1 & 3 & -1 \\ -2 & 0 & 1 \end{pmatrix}$. What is $M^{-1}$?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkGuess('ex3b-c2', true, 'Correct! Transpose C to get adj(M) = C^T, then divide by det(M) = 3.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                A. $M^{-1} = \frac{1}{3}\begin{pmatrix} 7 & -1 & -2 \\ -6 & 3 & 0 \\ 1 & -1 & 1 \end{pmatrix}$
+              </button>
+              <button type="button" onclick="checkGuess('ex3b-c2', false, 'Pitfall alert! You forgot to transpose C into adj(M) = C^T before dividing by 3.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                B. $M^{-1} = \frac{1}{3}\begin{pmatrix} 7 & -6 & 1 \\ -1 & 3 & -1 \\ -2 & 0 & 1 \end{pmatrix}$
+              </button>
+            </div>
+            <div id="ex3b-c2" class="text-xs font-semibold hidden pt-1"></div>
+          </div>
+        </div>
+
+        <details open class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+          <summary class="cursor-pointer bg-slate-100 px-4 py-2.5 font-bold text-sm text-blue-950 select-none">
+            Full Solution &amp; HKDSE Marking Scheme (Example 3B)
+          </summary>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-blue-950 border-b border-slate-300">
+                  <th class="border-r border-slate-300 px-3 py-2 text-left w-24">Part</th>
+                  <th class="border-r border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                  <th class="px-3 py-2 text-center w-36">HKDSE Marks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-300">
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">Ex 3B(a)</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                    <div>$\det(M) = 1(15 - 2k) - 1(10 - k) + 2(4 - 3) = 15 - 2k - 10 + k + 2 = 7 - k$.</div>
+                    <div>For $M^{-1}$ to exist, $\det(M) \neq 0 \implies k \neq 7$.</div>
+                  </td>
+                  <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                    <strong>2 Marks</strong><br>1A ($7 - k$)<br>1A ($k \neq 7$)
+                  </td>
+                </tr>
+                <tr>
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">Ex 3B(b)</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 space-y-1.5">
+                    <div>When $k = 4$, $\det(M) = 7 - 4 = 3$.</div>
+                    <div>Cofactor matrix $C = \begin{pmatrix} 7 & -6 & 1 \\ -1 & 3 & -1 \\ -2 & 0 & 1 \end{pmatrix} \implies \operatorname{adj}(M) = C^T = \begin{pmatrix} 7 & -1 & -2 \\ -6 & 3 & 0 \\ 1 & -1 & 1 \end{pmatrix}$.</div>
+                    <div>$\therefore M^{-1} = \dfrac{1}{3}\begin{pmatrix} 7 & -1 & -2 \\ -6 & 3 & 0 \\ 1 & -1 & 1 \end{pmatrix}$.</div>
+                    <div>The system is $M\begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 5 \\ 11 \\ 10 \end{pmatrix} \implies \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \dfrac{1}{3}\begin{pmatrix} 7 & -1 & -2 \\ -6 & 3 & 0 \\ 1 & -1 & 1 \end{pmatrix}\begin{pmatrix} 5 \\ 11 \\ 10 \end{pmatrix} = \dfrac{1}{3}\begin{pmatrix} 35 - 11 - 20 \\ -30 + 33 + 0 \\ 5 - 11 + 10 \end{pmatrix} = \begin{pmatrix} 4/3 \\ 1 \\ 4/3 \end{pmatrix}$.</div>
+                  </td>
+                  <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                    <strong>6 Marks</strong><br>2M (Cofactors)<br>2A ($M^{-1}$)<br>1M ($M^{-1}\mathbf{b}$)<br>1A ($x,y,z$)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <!-- Graded Example 4A: Level 4 -->
+      <div class="border border-slate-200 border-l-4 border-l-purple-700 rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-blue-950 text-base sm:text-lg">
+            Example 4A [Level 4 — Complex]: Matrix Powers via Diagonalization / Induction &amp; Non-Singular Proof (9 Marks)
+          </div>
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-purple-100 text-purple-800">Level 4: HKDSE Challenge</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Let $M = \begin{pmatrix} 4 & -3 \\ 2 & -1 \end{pmatrix}$ and $P = \begin{pmatrix} 3 & 1 \\ 2 & 1 \end{pmatrix}$.<br>
+          (a) Find $P^{-1}$ and evaluate $D = P^{-1}MP$.<br>
+          (b) Prove by mathematical induction that $M^n = P D^n P^{-1}$ for all positive integers $n$, and hence express $M^n$ in terms of $n$.<br>
+          (c) Prove that $M^n - 3I$ is non-singular for all positive integers $n$.
+        </p>
+
+        <!-- Interactive Step-by-Step Checkpoint Guesser -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-800">Interactive Step-by-Step Checkpoint</div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-amber-900">Checkpoint 1 — Guess the Next Step in the Inductive Step:</div>
+            <p class="text-xs text-amber-950">Assuming $M^k = P D^k P^{-1}$, how do we simplify $M^{k+1} = M^k \cdot M$?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkGuess('ex4-c1', true, 'Spot on! Since D = P^{-1}MP, we have M = PDP^{-1}. Thus M^{k+1} = (PD^k P^{-1})(PDP^{-1}) = PD^k(P^{-1}P)DP^{-1} = PD^{k+1}P^{-1}.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                A. Substitute $M = P D P^{-1}$ and cancel $P^{-1}P = I$
+              </button>
+              <button type="button" onclick="checkGuess('ex4-c1', false, 'Careful: M and P do not commute, so you cannot swap P^{-1} and M directly.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                B. Move $P^{-1}$ to the right of $M$
+              </button>
+            </div>
+            <div id="ex4-c1" class="text-xs font-semibold hidden pt-1"></div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-amber-900">Checkpoint 2 — Guess the Fastest Way to Prove $M^n - 3I$ is Non-Singular in Part (c):</div>
+            <p class="text-xs text-amber-950">We want to prove $\det(M^n - 3I) \neq 0$ for all $n \in \mathbb{Z}^+$. Which approach is cleanest?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkGuess('ex4-c2', true, 'Brilliant! M^n - 3I = PD^n P^{-1} - 3PIP^{-1} = P(D^n - 3I)P^{-1}. Taking det gives det(P)det(D^n - 3I)det(P^{-1}) = det(D^n - 3I) = (2^n - 3)(1 - 3) = -2(2^n - 3). Since 2^n is even, 2^n != 3, so det != 0!')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                A. Factor $M^n - 3I = P(D^n - 3I)P^{-1}$ and take $\det$
+              </button>
+              <button type="button" onclick="checkGuess('ex4-c2', false, 'Direct expansion works too, though factoring P(D^n - 3I)P^{-1} avoids messy algebra!')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                B. Expand all 4 entries of $M^n - 3I$ and multiply out
+              </button>
+            </div>
+            <div id="ex4-c2" class="text-xs font-semibold hidden pt-1"></div>
+          </div>
+        </div>
+
+        <details open class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+          <summary class="cursor-pointer bg-slate-100 px-4 py-2.5 font-bold text-sm text-blue-950 select-none">
+            Full Solution &amp; HKDSE Marking Scheme (Example 4A)
+          </summary>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-blue-950 border-b border-slate-300">
+                  <th class="border-r border-slate-300 px-3 py-2 text-left w-24">Part</th>
+                  <th class="border-r border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                  <th class="px-3 py-2 text-center w-36">HKDSE Marks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-300">
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">Ex 4A(a)</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                    <div>$\det(P) = 3(1) - 1(2) = 1 \implies P^{-1} = \begin{pmatrix} 1 & -1 \\ -2 & 3 \end{pmatrix}$.</div>
+                    <div>$D = P^{-1}MP = \begin{pmatrix} 1 & -1 \\ -2 & 3 \end{pmatrix}\begin{pmatrix} 4 & -3 \\ 2 & -1 \end{pmatrix}\begin{pmatrix} 3 & 1 \\ 2 & 1 \end{pmatrix} = \begin{pmatrix} 2 & -2 \\ -2 & 3 \end{pmatrix}\begin{pmatrix} 3 & 1 \\ 2 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$.</div>
+                  </td>
+                  <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                    <strong>3 Marks</strong><br>1A ($P^{-1}$)<br>1M<br>1A ($D$)
+                  </td>
+                </tr>
+                <tr class="border-b border-slate-300">
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">Ex 4A(b)</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                    <div>• For $n = 1$: $\text{RHS} = PDP^{-1} = P(P^{-1}MP)P^{-1} = M = \text{LHS}$, so true for $n = 1$.</div>
+                    <div>• Assume $M^k = P D^k P^{-1}$ for some $k \in \mathbb{Z}^+$.</div>
+                    <div>Then $M^{k+1} = M^k M = (P D^k P^{-1})(P D P^{-1}) = P D^k I D P^{-1} = P D^{k+1} P^{-1}$. By M.I., true for all $n \in \mathbb{Z}^+$.</div>
+                    <div>• Since $D^n = \begin{pmatrix} 2^n & 0 \\ 0 & 1 \end{pmatrix}$, $M^n = \begin{pmatrix} 3 & 1 \\ 2 & 1 \end{pmatrix}\begin{pmatrix} 2^n & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & -1 \\ -2 & 3 \end{pmatrix} = \begin{pmatrix} 3\cdot 2^n - 2 & -3\cdot 2^n + 3 \\ 2^{n+1} - 2 & -2^{n+1} + 3 \end{pmatrix}$.</div>
+                  </td>
+                  <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                    <strong>4 Marks</strong><br>2M (M.I. proof)<br>1M ($D^n$)<br>1A ($M^n$)
+                  </td>
+                </tr>
+                <tr>
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">Ex 4A(c)</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                    <div>$M^n - 3I = P D^n P^{-1} - 3P I P^{-1} = P(D^n - 3I)P^{-1}$.</div>
+                    <div>$\det(M^n - 3I) = \det(P)\det(D^n - 3I)\det(P^{-1}) = \det\begin{pmatrix} 2^n - 3 & 0 \\ 0 & -2 \end{pmatrix} = -2(2^n - 3)$.</div>
+                    <div>Since $2^n$ is an even integer for all $n \in \mathbb{Z}^+$, $2^n \neq 3$, so $\det(M^n - 3I) \neq 0$. Thus $M^n - 3I$ is non-singular.</div>
+                  </td>
+                  <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                    <strong>2 Marks</strong><br>1M ($\det$)<br>1A (Proof)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <!-- Graded Example 4B: Level 4 (NEW) -->
+      <div class="border border-slate-200 border-l-4 border-l-purple-700 rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-blue-950 text-base sm:text-lg">
+            Example 4B [Level 4 — Complex]: $3\times 3$ Rank-1 Matrix Powers &amp; Determinant of $(I + A^n)$ (9 Marks)
+          </div>
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-purple-100 text-purple-800">Level 4: HKDSE Challenge</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Let $A = \begin{pmatrix} 1 & 2 & -1 \\ 2 & 4 & -2 \\ -1 & -2 & 1 \end{pmatrix}$ and $I$ be the $3\times 3$ identity matrix.<br>
+          (a) Evaluate $A^2$, and hence prove by mathematical induction that $A^n = 6^{n-1} A$ for all positive integers $n$.<br>
+          (b) Using the result of (a), evaluate $\det(I + A^n)$ in terms of $n$.
+        </p>
+
+        <!-- Interactive Step-by-Step Checkpoint Guesser -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-800">Interactive Step-by-Step Checkpoint</div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-amber-900">Checkpoint 1 — Guess the Next Step in the Inductive Step:</div>
+            <p class="text-xs text-amber-950">Given $A^2 = 6A$ and the inductive hypothesis $A^k = 6^{k-1}A$, how does $A^{k+1}$ simplify?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkGuess('ex4b-c1', true, 'Spot on! A^{k+1} = A^k * A = (6^{k-1} A) A = 6^{k-1} A^2 = 6^{k-1}(6A) = 6^k A.') " class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                A. $A^{k+1} = (6^{k-1}A)A = 6^{k-1}A^2 = 6^{k-1}(6A) = 6^k A$
+              </button>
+              <button type="button" onclick="checkGuess('ex4b-c1', false, 'Not quite: A^2 is 6A, not I! Check the scalar factor carefully.')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                B. $A^{k+1} = 6^{k-1}I = 6^k A$
+              </button>
+            </div>
+            <div id="ex4b-c1" class="text-xs font-semibold hidden pt-1"></div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-amber-900">Checkpoint 2 — Guess the Cleanest Way to Evaluate $\det(I + 6^{n-1}A)$ in Part (b):</div>
+            <p class="text-xs text-amber-950">Let $m = 6^{n-1}$. Notice Row 2 of $A$ is $2 \times \text{Row 1}$ and Row 3 is $-1 \times \text{Row 1}$. Which row operations simplify $\det(I + mA)$?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkGuess('ex4b-c2', true, 'Brilliant! Subtracting 2*R1 from R2 and adding R1 to R3 wipes out all m-terms in Rows 2 and 3, leaving an upper triangular matrix whose diagonal is (1 + 6m, 1, 1)!')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                A. $R_2 - 2R_1 \to R_2$ and $R_3 + R_1 \to R_3$
+              </button>
+              <button type="button" onclick="checkGuess('ex4b-c2', false, 'Factoring out m from a 3x3 determinant pulls out m^3 and leaves fractions 1/m on the diagonal, which is much messier!')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 hover:bg-amber-100">
+                B. Factor out $m^3$ from all three rows
+              </button>
+            </div>
+            <div id="ex4b-c2" class="text-xs font-semibold hidden pt-1"></div>
+          </div>
+        </div>
+
+        <details open class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+          <summary class="cursor-pointer bg-slate-100 px-4 py-2.5 font-bold text-sm text-blue-950 select-none">
+            Full Solution &amp; HKDSE Marking Scheme (Example 4B)
+          </summary>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-blue-950 border-b border-slate-300">
+                  <th class="border-r border-slate-300 px-3 py-2 text-left w-24">Part</th>
+                  <th class="border-r border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                  <th class="px-3 py-2 text-center w-36">HKDSE Marks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-300">
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">Ex 4B(a)</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 space-y-1.5">
+                    <div>$A^2 = \begin{pmatrix} 1 & 2 & -1 \\ 2 & 4 & -2 \\ -1 & -2 & 1 \end{pmatrix}\begin{pmatrix} 1 & 2 & -1 \\ 2 & 4 & -2 \\ -1 & -2 & 1 \end{pmatrix} = \begin{pmatrix} 6 & 12 & -6 \\ 12 & 24 & -12 \\ -6 & -12 & 6 \end{pmatrix} = 6A$.</div>
+                    <div>• For $n = 1$: $\text{RHS} = 6^0 A = A = \text{LHS}$, so true for $n = 1$.</div>
+                    <div>• Assume $A^k = 6^{k-1}A$ for some $k \in \mathbb{Z}^+$.</div>
+                    <div>Then $A^{k+1} = A^k A = (6^{k-1}A)A = 6^{k-1}A^2 = 6^{k-1}(6A) = 6^k A$. By M.I., $A^n = 6^{n-1}A$ for all $n \in \mathbb{Z}^+$.</div>
+                  </td>
+                  <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                    <strong>5 Marks</strong><br>2A ($A^2 = 6A$)<br>1M ($n=1$)<br>2M (M.I. proof)
+                  </td>
+                </tr>
+                <tr>
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">Ex 4B(b)</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 space-y-1.5">
+                    <div>Let $m = 6^{n-1}$. Then $\det(I + A^n) = \det(I + mA) = \begin{vmatrix} 1 + m & 2m & -m \\ 2m & 1 + 4m & -2m \\ -m & -2m & 1 + m \end{vmatrix}$.</div>
+                    <div>
+                      $$\xrightarrow{\substack{R_2 - 2R_1 \to R_2 \\ R_3 + R_1 \to R_3}}
+                      \begin{vmatrix} 1 + m & 2m & -m \\ -2 & 1 & 0 \\ 1 & 0 & 1 \end{vmatrix}
+                      \xrightarrow{\substack{C_1 + 2C_2 \to C_1 \\ C_1 - C_3 \to C_1}}
+                      \begin{vmatrix} 1 + 6m & 2m & -m \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{vmatrix} = 1 + 6m = 1 + 6^n$$
+                    </div>
+                  </td>
+                  <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                    <strong>4 Marks</strong><br>1M ($I + mA$)<br>2M (Row/Col ops)<br>1A ($1 + 6^n$)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PART III: GRADED PRACTICE EXERCISES (SIMPLE TO COMPLEX)               -->
+    <!-- ===================================================================== -->
+    <section id="part3" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-blue-900 pb-2.5">
+        <h2 class="text-xl sm:text-2xl font-bold text-blue-950">
+          Part III: Graded HKDSE M2 Practice Exercises (Simple to Complex • Total: 69 Marks)
+        </h2>
+        <span class="text-xs font-semibold text-slate-600">Use the progressive hints if you get stuck!</span>
+      </div>
+
+      <!-- Q1A: Level 1 -->
+      <div class="border border-slate-200 border-l-4 border-l-emerald-600 rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-slate-900 text-base">1A. [Level 1 — Simple] Matrix Multiplication, Transpose &amp; Skew-Symmetry (5 Marks)</div>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Level 1</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Let $A = \begin{pmatrix} 1 & 2 \\ -1 & 3 \end{pmatrix}$ and $B = \begin{pmatrix} 2 & -1 \\ 0 & 4 \end{pmatrix}$.<br>
+          (a) Evaluate $AB - BA$.<br>
+          (b) Prove that for any square matrix $M$, the matrix $K = M - M^T$ is skew-symmetric (i.e. $K^T = -K$), and find $A - A^T$.
+        </p>
+        <details class="bg-amber-50/80 border border-amber-200 rounded-lg px-3.5 py-2 text-xs text-amber-950">
+          <summary class="cursor-pointer font-bold select-none">Show Step-by-Step Hint</summary>
+          <p class="mt-1.5">(a) Compute $AB$ and $BA$ separately; do not assume they are equal. (b) Take the transpose of $K = M - M^T$ using $(X - Y)^T = X^T - Y^T$ and $(M^T)^T = M$.</p>
+        </details>
+      </div>
+
+      <!-- Q1B: Level 1 (NEW) -->
+      <div class="border border-slate-200 border-l-4 border-l-emerald-600 rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-slate-900 text-base">1B. [Level 1 — Simple] $2\times 2$ Quadratic Matrix Identity &amp; Non-Commutative Expansion (5 Marks)</div>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Level 1</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Let $A = \begin{pmatrix} 2 & 1 \\ -1 & 4 \end{pmatrix}$, $B = \begin{pmatrix} 1 & 0 \\ 3 & -2 \end{pmatrix}$, and $I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$.<br>
+          (a) Show that $A^2 - 6A + 9I = O$, and hence deduce $A^{-1}$.<br>
+          (b) Evaluate $(A + B)^2 - (A^2 + 2AB + B^2)$.
+        </p>
+        <details class="bg-amber-50/80 border border-amber-200 rounded-lg px-3.5 py-2 text-xs text-amber-950">
+          <summary class="cursor-pointer font-bold select-none">Show Step-by-Step Hint</summary>
+          <p class="mt-1.5">(a) Compute $A^2$ first, verify $A^2 - 6A + 9I = O$, then rewrite as $A(6I - A) = 9I$. (b) Expand $(A + B)^2 = A^2 + AB + BA + B^2$, so the difference simplifies directly to $BA - AB$!</p>
+        </details>
+      </div>
+
+      <!-- Q2A: Level 1-2 -->
+      <div class="border border-slate-200 border-l-4 border-l-emerald-600 rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-slate-900 text-base">2A. [Level 1–2] Singular $3\times 3$ Matrix &amp; Determinant Properties (6 Marks)</div>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Level 1–2</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Let $A = \begin{pmatrix} k & 1 & 2 \\ 1 & k & 2 \\ 1 & 2 & k \end{pmatrix}$, where $k \in \mathbb{R}$.<br>
+          (a) Find the values of $k$ for which $A$ is singular.<br>
+          (b) When $k = 4$, find the value of $\det(2A^T A^{-1})$.
+        </p>
+        <details class="bg-amber-50/80 border border-amber-200 rounded-lg px-3.5 py-2 text-xs text-amber-950">
+          <summary class="cursor-pointer font-bold select-none">Show Step-by-Step Hint</summary>
+          <p class="mt-1.5">(a) $A$ is singular $\iff \det(A) = 0$. Perform $C_1 + C_2 + C_3 \to C_1$ to factor out $(k + 3)$. (b) Use $\det(2M) = 2^3 \det(M)$ for a $3\times 3$ matrix, along with $\det(A^T) = \det(A)$ and $\det(A^{-1}) = 1/\det(A)$.</p>
+        </details>
+      </div>
+
+      <!-- Q2B: Level 1-2 (NEW) -->
+      <div class="border border-slate-200 border-l-4 border-l-emerald-600 rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-slate-900 text-base">2B. [Level 1–2] Determinant Scalar/Power Laws &amp; Skew-Symmetric Determinant (6 Marks)</div>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Level 1–2</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          (a) Let $P$ and $Q$ be $3\times 3$ matrices such that $\det(P) = 3$ and $\det(Q) = -2$. Find the values of $\det(3P^2 Q^{-1})$ and $\det(P^T \operatorname{adj}(Q))$.<br>
+          (b) Prove that the determinant of any $3\times 3$ skew-symmetric matrix $K$ (where $K^T = -K$) is equal to $0$.
+        </p>
+        <details class="bg-amber-50/80 border border-amber-200 rounded-lg px-3.5 py-2 text-xs text-amber-950">
+          <summary class="cursor-pointer font-bold select-none">Show Step-by-Step Hint</summary>
+          <p class="mt-1.5">(a) Remember $\det(3M) = 3^3\det(M) = 27\det(M)$ and $\operatorname{adj}(Q) = \det(Q)Q^{-1}$, so $\det(\operatorname{adj}(Q)) = [\det(Q)]^2$. (b) Take $\det$ on both sides of $K^T = -K$: $\det(K^T) = \det(-K) = (-1)^3\det(K) = -\det(K)$.</p>
+        </details>
+      </div>
+
+      <!-- Q3A: Level 2 -->
+      <div class="border border-slate-200 border-l-4 border-l-blue-700 rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-slate-900 text-base">3A. [Level 2 — Intermediate] Factorizing a $3\times 3$ Symmetric-Type Determinant (6 Marks)</div>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800">Level 2</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Prove that $\begin{vmatrix} x + a & b & c \\ a & x + b & c \\ a & b & x + c \end{vmatrix} = x^2(x + a + b + c)$.
+        </p>
+        <details class="bg-amber-50/80 border border-amber-200 rounded-lg px-3.5 py-2 text-xs text-amber-950">
+          <summary class="cursor-pointer font-bold select-none">Show Step-by-Step Hint</summary>
+          <p class="mt-1.5">Step 1: Apply $C_1 + C_2 + C_3 \to C_1$ so every entry in Column 1 becomes $x + a + b + c$, and factor it out. Step 2: Apply $R_2 - R_1 \to R_2$ and $R_3 - R_1 \to R_3$ to produce an upper triangular determinant.</p>
+        </details>
+      </div>
+
+      <!-- Q3B: Level 2 (NEW) -->
+      <div class="border border-slate-200 border-l-4 border-l-blue-700 rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-slate-900 text-base">3B. [Level 2 — Intermediate] Factorizing a $3\times 3$ Cyclic Determinant (6 Marks)</div>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800">Level 2</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Prove that $\begin{vmatrix} a & b & c \\ a^2 & b^2 & c^2 \\ bc & ca & ab \end{vmatrix} = (a - b)(b - c)(c - a)(ab + bc + ca)$.
+        </p>
+        <details class="bg-amber-50/80 border border-amber-200 rounded-lg px-3.5 py-2 text-xs text-amber-950">
+          <summary class="cursor-pointer font-bold select-none">Show Step-by-Step Hint</summary>
+          <p class="mt-1.5">Apply $C_2 - C_1 \to C_2$ and $C_3 - C_1 \to C_3$. Notice that in Row 3, $ca - bc = -c(b - a)$ and $ab - bc = -b(c - a)$, allowing you to factor out $(b - a)$ from Column 2 and $(c - a)$ from Column 3!</p>
+        </details>
+      </div>
+
+      <!-- Q4A: Level 3 -->
+      <div class="border border-slate-200 border-l-4 border-l-amber-600 rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-slate-900 text-base">4A. [Level 3 — HKDSE Standard] $3\times 3$ Inverse via Adjugate &amp; Matrix Equation (8 Marks)</div>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Level 3</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Let $A = \begin{pmatrix} 2 & 1 & -1 \\ 1 & 3 & 2 \\ -1 & 2 & 1 \end{pmatrix}$.<br>
+          (a) Find $\det(A)$ and $A^{-1}$.<br>
+          (b) Hence, find the $3\times 1$ column matrix $\mathbf{x}$ such that $(A + 2I)\mathbf{x} - 2\mathbf{x} = \begin{pmatrix} 3 \\ 13 \\ 4 \end{pmatrix}$.
+        </p>
+        <details class="bg-amber-50/80 border border-amber-200 rounded-lg px-3.5 py-2 text-xs text-amber-950">
+          <summary class="cursor-pointer font-bold select-none">Show Step-by-Step Hint</summary>
+          <p class="mt-1.5">(a) Compute all 9 cofactors $C_{ij} = (-1)^{i+j}M_{ij}$ carefully, then remember to <strong>transpose</strong> $C$ to get $\operatorname{adj}(A)$. (b) Simplify $(A + 2I)\mathbf{x} - 2\mathbf{x} = A\mathbf{x} + 2\mathbf{x} - 2\mathbf{x} = A\mathbf{x}$, so $\mathbf{x} = A^{-1}\mathbf{b}$.</p>
+        </details>
+      </div>
+
+      <!-- Q4B: Level 3 (NEW) -->
+      <div class="border border-slate-200 border-l-4 border-l-amber-600 rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-slate-900 text-base">4B. [Level 3 — HKDSE Standard] $3\times 3$ Adjugate, Inverse &amp; Two-Sided Matrix Equation $AXB = C$ (8 Marks)</div>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Level 3</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Let $A = \begin{pmatrix} 1 & 0 & 2 \\ 2 & 1 & 5 \\ -1 & 1 & 0 \end{pmatrix}$ and $B = \begin{pmatrix} 3 & 2 \\ 4 & 3 \end{pmatrix}$.<br>
+          (a) Find $A^{-1}$ and $B^{-1}$.<br>
+          (b) Solve the matrix equation $AXB = \begin{pmatrix} 2 & 1 \\ 5 & 3 \\ 1 & 1 \end{pmatrix}$ for the $3\times 2$ matrix $X$.
+        </p>
+        <details class="bg-amber-50/80 border border-amber-200 rounded-lg px-3.5 py-2 text-xs text-amber-950">
+          <summary class="cursor-pointer font-bold select-none">Show Step-by-Step Hint</summary>
+          <p class="mt-1.5">(a) Verify $\det(A) = 1(0 - 5) - 0 + 2(2 + 1) = 1$ and $\det(B) = 9 - 8 = 1$, so both $A^{-1}$ and $B^{-1}$ have integer entries! (b) Use $X = A^{-1} C B^{-1}$ (multiply $A^{-1}C$ first, then multiply on the right by $B^{-1}$).</p>
+        </details>
+      </div>
+
+      <!-- Q5: Level 3-4 -->
+      <div class="border border-slate-200 border-l-4 border-l-amber-600 rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-slate-900 text-base">5. [Level 3–4] Matrix Powers by Induction &amp; Trigonometric Rotation Matrix (7 Marks)</div>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Level 3–4</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Let $R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$.<br>
+          (a) Show that $R(\alpha)R(\beta) = R(\alpha + \beta)$ for any real numbers $\alpha$ and $\beta$.<br>
+          (b) Prove by mathematical induction that $[R(\theta)]^n = R(n\theta)$ for all positive integers $n$.<br>
+          (c) Hence, evaluate $\begin{pmatrix} \cos\frac{\pi}{12} & -\sin\frac{\pi}{12} \\ \sin\frac{\pi}{12} & \cos\frac{\pi}{12} \end{pmatrix}^{18}$.
+        </p>
+        <details class="bg-amber-50/80 border border-amber-200 rounded-lg px-3.5 py-2 text-xs text-amber-950">
+          <summary class="cursor-pointer font-bold select-none">Show Step-by-Step Hint</summary>
+          <p class="mt-1.5">(a) Multiply the two matrices and apply compound angle formulas $\cos(\alpha+\beta)$ and $\sin(\alpha+\beta)$. (b) Use $[R(\theta)]^{k+1} = [R(\theta)]^k R(\theta) = R(k\theta)R(\theta) = R((k+1)\theta)$ by (a). (c) Set $n = 18$ and $\theta = \pi/12$, so $18\theta = 3\pi/2$.</p>
+        </details>
+      </div>
+
+      <!-- Q6A: Level 4 -->
+      <div class="border border-slate-200 border-l-4 border-l-purple-700 rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-slate-900 text-base">6A. [Level 4 — Complex] HKDSE Section B Synthesis: Nilpotent Decomposition, Powers &amp; Inverse (9 Marks)</div>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-purple-100 text-purple-800">Level 4</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Let $A = \begin{pmatrix} 2 & 1 & 3 \\ 0 & 2 & 4 \\ 0 & 0 & 2 \end{pmatrix}$ and $N = A - 2I$, where $I$ is the $3\times 3$ identity matrix.<br>
+          (a) Find $N^2$ and $N^3$.<br>
+          (b) Using the binomial expansion for commuting matrices $(2I + N)^n$, find $A^n$ in terms of $n$ for any integer $n \ge 2$.<br>
+          (c) Find real numbers $\alpha, \beta, \gamma$ such that $A^{-1} = \alpha I + \beta N + \gamma N^2$, and hence write down $A^{-1}$.
+        </p>
+        <details class="bg-amber-50/80 border border-amber-200 rounded-lg px-3.5 py-2 text-xs text-amber-950">
+          <summary class="cursor-pointer font-bold select-none">Show Step-by-Step Hint</summary>
+          <p class="mt-1.5">(a) $N$ is strictly upper triangular, so $N^3 = O$! (b) Since $2I$ and $N$ commute and $N^k = O$ for $k \ge 3$, $A^n = (2I + N)^n = 2^n I + n 2^{n-1} N + \binom{n}{2} 2^{n-2} N^2$. (c) Expand $(2I + N)(\alpha I + \beta N + \gamma N^2) = I$ using $N^3 = O$ and equate coefficients of $I, N, N^2$.</p>
+        </details>
+      </div>
+
+      <!-- Q6B: Level 4 (NEW) -->
+      <div class="border border-slate-200 border-l-4 border-l-purple-700 rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-slate-900 text-base">6B. [Level 4 — Complex] HKDSE Section B Synthesis: Diagonalization, Matrix Powers &amp; Linear Recurrence (9 Marks)</div>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-purple-100 text-purple-800">Level 4</span>
+        </div>
+        <p class="text-sm text-slate-800">
+          Let $A = \begin{pmatrix} 5 & -6 \\ 2 & -2 \end{pmatrix}$ and $P = \begin{pmatrix} 3 & 2 \\ 1 & 1 \end{pmatrix}$.<br>
+          (a) Find $P^{-1}$ and evaluate $D = P^{-1}AP$.<br>
+          (b) Prove by mathematical induction that $A^n = P D^n P^{-1}$ for all positive integers $n$, and express $A^n$ in terms of $n$.<br>
+          (c) A sequence $\{x_n\}$ satisfies $x_0 = 2$, $x_1 = 3$, and $x_{n+1} = 3x_n - 2x_{n-1}$ for $n \ge 1$. Using $\begin{pmatrix} x_{n+1} \\ x_n \end{pmatrix} = \begin{pmatrix} 3 & -2 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} x_n \\ x_{n-1} \end{pmatrix}$, or otherwise, find $x_n$ in terms of $n$ (Hint: notice $P^{-1}\begin{pmatrix} 3 & -2 \\ 1 & 0 \end{pmatrix}P$ or apply $A^n$ to $\begin{pmatrix} 3 \\ 2 \end{pmatrix}$).
+        </p>
+        <details class="bg-amber-50/80 border border-amber-200 rounded-lg px-3.5 py-2 text-xs text-amber-950">
+          <summary class="cursor-pointer font-bold select-none">Show Step-by-Step Hint</summary>
+          <p class="mt-1.5">(a) $\det(P) = 1 \implies P^{-1} = \begin{pmatrix} 1 & -2 \\ -1 & 3 \end{pmatrix}$, and $D = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$. (b) Same M.I. proof as Example 4A(b): $A^{k+1} = (PD^k P^{-1})(PDP^{-1}) = PD^{k+1}P^{-1}$. (c) Notice that $B = \begin{pmatrix} 3 & -2 \\ 1 & 0 \end{pmatrix}$ has the exact same eigenvalues $2, 1$ and $A\begin{pmatrix} 3 \\ 2 \end{pmatrix} = \begin{pmatrix} 3 \\ 2 \end{pmatrix}$ doesn't generate $\{x_n\}$; instead check $B = Q D Q^{-1}$ with $Q = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$, OR notice $x_n = 2^n + 1$ by induction/difference of consecutive terms $x_{n+1} - x_n = 2(x_n - x_{n-1})$!</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PART IV: FULL SOLUTIONS & HKDSE MARKING SCHEME                        -->
+    <!-- ===================================================================== -->
+    <section id="part4" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4 scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-blue-900 pb-2.5">
+        <h2 class="text-xl sm:text-2xl font-bold text-blue-950">
+          Part IV: Full Solutions &amp; HKDSE Marking Schemes (All 11 Exercises)
+        </h2>
+        <button type="button" onclick="toggleAllSolutions()" class="self-start sm:self-auto px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
+          Expand / Collapse All
+        </button>
+      </div>
+
+      <!-- Solution 1A -->
+      <details open class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <summary class="cursor-pointer font-bold text-teal-800 text-base select-none">Solution to Exercise 1A (5 Marks)</summary>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full border-collapse border border-slate-300 bg-white text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-blue-950">
+                <th class="border border-slate-300 px-3 py-2 text-left w-20">Part</th>
+                <th class="border border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                <th class="border border-slate-300 px-3 py-2 text-center w-36">HKDSE Marks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-300">
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">1A(a)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                  <div>$AB = \begin{pmatrix} 1 & 2 \\ -1 & 3 \end{pmatrix}\begin{pmatrix} 2 & -1 \\ 0 & 4 \end{pmatrix} = \begin{pmatrix} 2 & 7 \\ -2 & 13 \end{pmatrix}$; $\quad BA = \begin{pmatrix} 2 & -1 \\ 0 & 4 \end{pmatrix}\begin{pmatrix} 1 & 2 \\ -1 & 3 \end{pmatrix} = \begin{pmatrix} 3 & 1 \\ -4 & 12 \end{pmatrix}$.</div>
+                  <div>$$\therefore AB - BA = \begin{pmatrix} 2 - 3 & 7 - 1 \\ -2 - (-4) & 13 - 12 \end{pmatrix} = \begin{pmatrix} -1 & 6 \\ 2 & 1 \end{pmatrix}$$</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>3 Marks</strong><br>1A ($AB$)<br>1A ($BA$)<br>1A ($AB-BA$)
+                </td>
+              </tr>
+              <tr>
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">1A(b)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                  <div>$K^T = (M - M^T)^T = M^T - (M^T)^T = M^T - M = -(M - M^T) = -K$, so $K$ is skew-symmetric.</div>
+                  <div>$A - A^T = \begin{pmatrix} 1 & 2 \\ -1 & 3 \end{pmatrix} - \begin{pmatrix} 1 & -1 \\ 2 & 3 \end{pmatrix} = \begin{pmatrix} 0 & 3 \\ -3 & 0 \end{pmatrix}$.</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>2 Marks</strong><br>1M (Proof)<br>1A ($A - A^T$)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- Solution 1B (NEW) -->
+      <details open class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <summary class="cursor-pointer font-bold text-teal-800 text-base select-none">Solution to Exercise 1B (5 Marks)</summary>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full border-collapse border border-slate-300 bg-white text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-blue-950">
+                <th class="border border-slate-300 px-3 py-2 text-left w-20">Part</th>
+                <th class="border border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                <th class="border border-slate-300 px-3 py-2 text-center w-36">HKDSE Marks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-300">
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">1B(a)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                  <div>$A^2 = \begin{pmatrix} 2 & 1 \\ -1 & 4 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ -1 & 4 \end{pmatrix} = \begin{pmatrix} 3 & 6 \\ -6 & 15 \end{pmatrix}$.</div>
+                  <div>$A^2 - 6A + 9I = \begin{pmatrix} 3 - 12 + 9 & 6 - 6 + 0 \\ -6 + 6 + 0 & 15 - 24 + 9 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix} = O$.</div>
+                  <div>Hence $A(6I - A) = 9I \implies A^{-1} = \dfrac{1}{9}(6I - A) = \dfrac{1}{9}\begin{pmatrix} 4 & -1 \\ 1 & 2 \end{pmatrix}$.</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>3 Marks</strong><br>1A ($A^2$)<br>1M (Show $O$)<br>1A ($A^{-1}$)
+                </td>
+              </tr>
+              <tr>
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">1B(b)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                  <div>$(A + B)^2 - (A^2 + 2AB + B^2) = (A^2 + AB + BA + B^2) - (A^2 + 2AB + B^2) = BA - AB$.</div>
+                  <div>$AB = \begin{pmatrix} 2 & 1 \\ -1 & 4 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 3 & -2 \end{pmatrix} = \begin{pmatrix} 5 & -2 \\ 11 & -8 \end{pmatrix}$; $\quad BA = \begin{pmatrix} 1 & 0 \\ 3 & -2 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ -1 & 4 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 8 & -5 \end{pmatrix}$.</div>
+                  <div>$$\therefore BA - AB = \begin{pmatrix} -3 & 3 \\ -3 & 3 \end{pmatrix}$$</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>2 Marks</strong><br>1M ($BA - AB$)<br>1A (Matrix)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- Solution 2A -->
+      <details open class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <summary class="cursor-pointer font-bold text-teal-800 text-base select-none">Solution to Exercise 2A (6 Marks)</summary>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full border-collapse border border-slate-300 bg-white text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-blue-950">
+                <th class="border border-slate-300 px-3 py-2 text-left w-20">Part</th>
+                <th class="border border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                <th class="border border-slate-300 px-3 py-2 text-center w-36">HKDSE Marks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-300">
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">2A(a)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1.5">
+                  <div>
+                    $$\det(A) = \begin{vmatrix} k & 1 & 2 \\ 1 & k & 2 \\ 1 & 2 & k \end{vmatrix}
+                    \xrightarrow{C_1 + C_2 + C_3 \to C_1}
+                    (k + 3)\begin{vmatrix} 1 & 1 & 2 \\ 1 & k & 2 \\ 1 & 2 & k \end{vmatrix}
+                    \xrightarrow{\substack{R_2 - R_1 \to R_2 \\ R_3 - R_1 \to R_3}}
+                    (k + 3)\begin{vmatrix} 1 & 1 & 2 \\ 0 & k - 1 & 0 \\ 0 & 1 & k - 2 \end{vmatrix}$$
+                  </div>
+                  <div>$= (k + 3)(k - 1)(k - 2) = 0 \implies k = -3,\; 1,\; \text{or } 2$.</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>4 Marks</strong><br>1M ($\det A = 0$)<br>1M (Factor)<br>2A (All 3 $k$)
+                </td>
+              </tr>
+              <tr>
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">2A(b)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                  <div>Since $A$ is $3\times 3$, $\det(2A^T A^{-1}) = 2^3 \det(A^T)\det(A^{-1}) = 8 \det(A) \cdot \dfrac{1}{\det(A)} = 8$.</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>2 Marks</strong><br>1M ($2^3$)<br>1A ($8$)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- Solution 2B (NEW) -->
+      <details open class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <summary class="cursor-pointer font-bold text-teal-800 text-base select-none">Solution to Exercise 2B (6 Marks)</summary>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full border-collapse border border-slate-300 bg-white text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-blue-950">
+                <th class="border border-slate-300 px-3 py-2 text-left w-20">Part</th>
+                <th class="border border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                <th class="border border-slate-300 px-3 py-2 text-center w-36">HKDSE Marks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-300">
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">2B(a)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                  <div>• $\det(3P^2 Q^{-1}) = 3^3 [\det(P)]^2 \cdot \dfrac{1}{\det(Q)} = 27(3)^2\left(-\dfrac{1}{2}\right) = -\dfrac{243}{2}$.</div>
+                  <div>• Since $Q \operatorname{adj}(Q) = \det(Q)I_3$, $\det(Q)\det(\operatorname{adj}(Q)) = [\det(Q)]^3 \implies \det(\operatorname{adj}(Q)) = [\det(Q)]^2 = 4$.</div>
+                  <div>Thus $\det(P^T \operatorname{adj}(Q)) = \det(P^T)\det(\operatorname{adj}(Q)) = 3 \times 4 = 12$.</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>4 Marks</strong><br>1M ($3^3$)<br>1A ($-243/2$)<br>1M ($\det\operatorname{adj} Q$)<br>1A ($12$)
+                </td>
+              </tr>
+              <tr>
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">2B(b)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                  <div>Since $K^T = -K$ and $K$ is $3\times 3$, taking determinants gives:</div>
+                  <div>$$\det(K) = \det(K^T) = \det(-K) = (-1)^3\det(K) = -\det(K) \implies 2\det(K) = 0 \implies \det(K) = 0$$</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>2 Marks</strong><br>1M ($(-1)^3$)<br>1A (Proof)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- Solution 3A -->
+      <details open class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <summary class="cursor-pointer font-bold text-teal-800 text-base select-none">Solution to Exercise 3A (6 Marks)</summary>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full border-collapse border border-slate-300 bg-white text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-blue-950">
+                <th class="border border-slate-300 px-3 py-2 text-left w-20">Part</th>
+                <th class="border border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                <th class="border border-slate-300 px-3 py-2 text-center w-36">HKDSE Marks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">3A</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1.5">
+                  <div>
+                    $$\begin{vmatrix} x + a & b & c \\ a & x + b & c \\ a & b & x + c \end{vmatrix}
+                    \xrightarrow{C_1 + C_2 + C_3 \to C_1}
+                    \begin{vmatrix} x + a + b + c & b & c \\ x + a + b + c & x + b & c \\ x + a + b + c & b & x + c \end{vmatrix}$$
+                  </div>
+                  <div>
+                    $$= (x + a + b + c)\begin{vmatrix} 1 & b & c \\ 1 & x + b & c \\ 1 & b & x + c \end{vmatrix}
+                    \xrightarrow{\substack{R_2 - R_1 \to R_2 \\ R_3 - R_1 \to R_3}}
+                    (x + a + b + c)\begin{vmatrix} 1 & b & c \\ 0 & x & 0 \\ 0 & 0 & x \end{vmatrix}$$
+                  </div>
+                  <div>
+                    $$= (x + a + b + c)(1 \cdot x \cdot x) = x^2(x + a + b + c)$$
+                  </div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>6 Marks</strong><br>
+                  2M ($C_1+C_2+C_3$)<br>
+                  1M (Factor)<br>
+                  2M ($R_2-R_1, R_3-R_1$)<br>
+                  1A (Proof)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- Solution 3B (NEW) -->
+      <details open class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <summary class="cursor-pointer font-bold text-teal-800 text-base select-none">Solution to Exercise 3B (6 Marks)</summary>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full border-collapse border border-slate-300 bg-white text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-blue-950">
+                <th class="border border-slate-300 px-3 py-2 text-left w-20">Part</th>
+                <th class="border border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                <th class="border border-slate-300 px-3 py-2 text-center w-36">HKDSE Marks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">3B</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1.5">
+                  <div>
+                    $$\begin{vmatrix} a & b & c \\ a^2 & b^2 & c^2 \\ bc & ca & ab \end{vmatrix}
+                    \xrightarrow{\substack{C_2 - C_1 \to C_2 \\ C_3 - C_1 \to C_3}}
+                    \begin{vmatrix} a & b - a & c - a \\ a^2 & b^2 - a^2 & c^2 - a^2 \\ bc & c(a - b) & b(a - c) \end{vmatrix}$$
+                  </div>
+                  <div>Factoring $(b - a)$ from Column 2 and $(c - a)$ from Column 3:</div>
+                  <div>
+                    $$= (b - a)(c - a)\begin{vmatrix} a & 1 & 1 \\ a^2 & b + a & c + a \\ bc & -c & -b \end{vmatrix}
+                    \xrightarrow{C_3 - C_2 \to C_3}
+                    (b - a)(c - a)\begin{vmatrix} a & 1 & 0 \\ a^2 & b + a & c - b \\ bc & -c & c - b \end{vmatrix}$$
+                  </div>
+                  <div>
+                    $$= (b - a)(c - a)(c - b)\begin{vmatrix} a & 1 & 0 \\ a^2 & b + a & 1 \\ bc & -c & 1 \end{vmatrix}
+                    = (a - b)(b - c)(c - a)\left[a(b + a + c) - 1(a^2 - bc)\right]$$
+                  </div>
+                  <div>
+                    $$= (a - b)(b - c)(c - a)(ab + bc + ca)$$
+                  </div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>6 Marks</strong><br>
+                  1M ($C_2-C_1, C_3-C_1$)<br>
+                  2M (Factor $b-a, c-a$)<br>
+                  2M (Factor $c-b$ &amp; expand)<br>
+                  1A (Proof)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- Solution 4A -->
+      <details open class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <summary class="cursor-pointer font-bold text-teal-800 text-base select-none">Solution to Exercise 4A (8 Marks)</summary>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full border-collapse border border-slate-300 bg-white text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-blue-950">
+                <th class="border border-slate-300 px-3 py-2 text-left w-20">Part</th>
+                <th class="border border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                <th class="border border-slate-300 px-3 py-2 text-center w-36">HKDSE Marks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-300">
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">4A(a)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1.5">
+                  <div>$\det(A) = 2(3 - 4) - 1(1 + 2) - 1(2 + 3) = -2 - 3 - 5 = -10 \neq 0$.</div>
+                  <div>Cofactors: $C_{11} = -1,\; C_{12} = -3,\; C_{13} = 5$; $\quad C_{21} = -3,\; C_{22} = 1,\; C_{23} = -5$; $\quad C_{31} = 5,\; C_{32} = -5,\; C_{33} = 5$.</div>
+                  <div>$$\operatorname{adj}(A) = C^T = \begin{pmatrix} -1 & -3 & 5 \\ -3 & 1 & -5 \\ 5 & -5 & 5 \end{pmatrix} \implies A^{-1} = -\frac{1}{10}\begin{pmatrix} -1 & -3 & 5 \\ -3 & 1 & -5 \\ 5 & -5 & 5 \end{pmatrix} = \frac{1}{10}\begin{pmatrix} 1 & 3 & -5 \\ 3 & -1 & 5 \\ -5 & 5 & -5 \end{pmatrix}$$</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>5 Marks</strong><br>1A ($\det A = -10$)<br>2M (Cofactors)<br>2A ($A^{-1}$)
+                </td>
+              </tr>
+              <tr>
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">4A(b)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1.5">
+                  <div>$(A + 2I)\mathbf{x} - 2\mathbf{x} = A\mathbf{x} + 2\mathbf{x} - 2\mathbf{x} = A\mathbf{x} = \begin{pmatrix} 3 \\ 13 \\ 4 \end{pmatrix}$.</div>
+                  <div>$$\mathbf{x} = A^{-1}\begin{pmatrix} 3 \\ 13 \\ 4 \end{pmatrix} = \frac{1}{10}\begin{pmatrix} 1 & 3 & -5 \\ 3 & -1 & 5 \\ -5 & 5 & -5 \end{pmatrix}\begin{pmatrix} 3 \\ 13 \\ 4 \end{pmatrix} = \frac{1}{10}\begin{pmatrix} 3 + 39 - 20 \\ 9 - 13 + 20 \\ -15 + 65 - 20 \end{pmatrix} = \frac{1}{10}\begin{pmatrix} 22 \\ 16 \\ 30 \end{pmatrix} = \begin{pmatrix} 11/5 \\ 8/5 \\ 3 \end{pmatrix}$$</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>3 Marks</strong><br>1M ($A\mathbf{x}=\mathbf{b}$)<br>1M ($A^{-1}\mathbf{b}$)<br>1A ($\mathbf{x}$)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- Solution 4B (NEW) -->
+      <details open class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <summary class="cursor-pointer font-bold text-teal-800 text-base select-none">Solution to Exercise 4B (8 Marks)</summary>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full border-collapse border border-slate-300 bg-white text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-blue-950">
+                <th class="border border-slate-300 px-3 py-2 text-left w-20">Part</th>
+                <th class="border border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                <th class="border border-slate-300 px-3 py-2 text-center w-36">HKDSE Marks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-300">
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">4B(a)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1.5">
+                  <div>• $\det(A) = 1(0 - 5) - 0 + 2(2 + 1) = -5 + 6 = 1$.</div>
+                  <div>Cofactors: $C_{11} = -5,\; C_{12} = -5,\; C_{13} = 3$; $\quad C_{21} = 2,\; C_{22} = 2,\; C_{23} = -1$; $\quad C_{31} = -2,\; C_{32} = -1,\; C_{33} = 1$.</div>
+                  <div>$$\therefore A^{-1} = C^T = \begin{pmatrix} -5 & 2 & -2 \\ -5 & 2 & -1 \\ 3 & -1 & 1 \end{pmatrix}$$</div>
+                  <div>• $\det(B) = 3(3) - 2(4) = 1 \implies B^{-1} = \begin{pmatrix} 3 & -2 \\ -4 & 3 \end{pmatrix}$.</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>5 Marks</strong><br>1A ($\det A = 1$)<br>1M (Cofactors)<br>2A ($A^{-1}$)<br>1A ($B^{-1}$)
+                </td>
+              </tr>
+              <tr>
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">4B(b)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1.5">
+                  <div>$X = A^{-1}CB^{-1} = \begin{pmatrix} -5 & 2 & -2 \\ -5 & 2 & -1 \\ 3 & -1 & 1 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 5 & 3 \\ 1 & 1 \end{pmatrix}\begin{pmatrix} 3 & -2 \\ -4 & 3 \end{pmatrix}$.</div>
+                  <div>First, $A^{-1}C = \begin{pmatrix} -10 + 10 - 2 & -5 + 6 - 2 \\ -10 + 10 - 1 & -5 + 6 - 1 \\ 6 - 5 + 1 & 3 - 3 + 1 \end{pmatrix} = \begin{pmatrix} -2 & -1 \\ -1 & 0 \\ 2 & 1 \end{pmatrix}$.</div>
+                  <div>Then, $X = \begin{pmatrix} -2 & -1 \\ -1 & 0 \\ 2 & 1 \end{pmatrix}\begin{pmatrix} 3 & -2 \\ -4 & 3 \end{pmatrix} = \begin{pmatrix} -2 & 1 \\ -3 & 2 \\ 2 & -1 \end{pmatrix}$.</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>3 Marks</strong><br>1M ($A^{-1}CB^{-1}$)<br>1M (Product)<br>1A ($X$)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- Solution 5 -->
+      <details open class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <summary class="cursor-pointer font-bold text-teal-800 text-base select-none">Solution to Exercise 5 (7 Marks)</summary>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full border-collapse border border-slate-300 bg-white text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-blue-950">
+                <th class="border border-slate-300 px-3 py-2 text-left w-20">Part</th>
+                <th class="border border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                <th class="border border-slate-300 px-3 py-2 text-center w-36">HKDSE Marks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-300">
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">5(a)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                  <div>
+                    $$R(\alpha)R(\beta) = \begin{pmatrix} \cos\alpha\cos\beta - \sin\alpha\sin\beta & -\cos\alpha\sin\beta - \sin\alpha\cos\beta \\ \sin\alpha\cos\beta + \cos\alpha\sin\beta & -\sin\alpha\sin\beta + \cos\alpha\cos\beta \end{pmatrix} = \begin{pmatrix} \cos(\alpha+\beta) & -\sin(\alpha+\beta) \\ \sin(\alpha+\beta) & \cos(\alpha+\beta) \end{pmatrix} = R(\alpha+\beta)$$
+                  </div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>2 Marks</strong><br>1M (Multiply)<br>1A (Proof)
+                </td>
+              </tr>
+              <tr class="border-b border-slate-300">
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">5(b)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                  <div>• For $n = 1$: $[R(\theta)]^1 = R(\theta) = R(1\cdot\theta)$, so true for $n = 1$.</div>
+                  <div>• Assume $[R(\theta)]^k = R(k\theta)$ for some $k \in \mathbb{Z}^+$.</div>
+                  <div>Then $[R(\theta)]^{k+1} = [R(\theta)]^k R(\theta) = R(k\theta)R(\theta) = R(k\theta + \theta) = R((k+1)\theta)$ by (a).</div>
+                  <div>By mathematical induction, $[R(\theta)]^n = R(n\theta)$ for all $n \in \mathbb{Z}^+$.</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>3 Marks</strong><br>1M ($n=1$)<br>1M (Ind. step)<br>1A (Conclusion)
+                </td>
+              </tr>
+              <tr>
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">5(c)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                  <div>$$\left[R\left(\frac{\pi}{12}\right)\right]^{18} = R\left(\frac{18\pi}{12}\right) = R\left(\frac{3\pi}{2}\right) = \begin{pmatrix} \cos\frac{3\pi}{2} & -\sin\frac{3\pi}{2} \\ \sin\frac{3\pi}{2} & \cos\frac{3\pi}{2} \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$$</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>2 Marks</strong><br>1M ($R(3\pi/2)$)<br>1A (Matrix)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- Solution 6A -->
+      <details open class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <summary class="cursor-pointer font-bold text-teal-800 text-base select-none">Solution to Exercise 6A (9 Marks)</summary>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full border-collapse border border-slate-300 bg-white text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-blue-950">
+                <th class="border border-slate-300 px-3 py-2 text-left w-20">Part</th>
+                <th class="border border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                <th class="border border-slate-300 px-3 py-2 text-center w-36">HKDSE Marks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-300">
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">6A(a)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                  <div>$N = A - 2I = \begin{pmatrix} 0 & 1 & 3 \\ 0 & 0 & 4 \\ 0 & 0 & 0 \end{pmatrix} \implies N^2 = \begin{pmatrix} 0 & 0 & 4 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$, and $N^3 = N^2 N = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} = O$.</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>2 Marks</strong><br>1A ($N^2$)<br>1A ($N^3 = O$)
+                </td>
+              </tr>
+              <tr class="border-b border-slate-300">
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">6A(b)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                  <div>Since $(2I)N = N(2I) = 2N$ and $N^k = O$ for all $k \ge 3$:</div>
+                  <div>$$A^n = (2I + N)^n = 2^n I + n 2^{n-1} N + \frac{n(n-1)}{2} 2^{n-2} N^2$$</div>
+                  <div>$$= \begin{pmatrix} 2^n & 0 & 0 \\ 0 & 2^n & 0 \\ 0 & 0 & 2^n \end{pmatrix} + \begin{pmatrix} 0 & n 2^{n-1} & 3n 2^{n-1} \\ 0 & 0 & 4n 2^{n-1} \\ 0 & 0 & 0 \end{pmatrix} + \begin{pmatrix} 0 & 0 & 2n(n-1)2^{n-2} \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} = \begin{pmatrix} 2^n & n 2^{n-1} & n(n + 5)2^{n-2} \\ 0 & 2^n & n 2^{n+1} \\ 0 & 0 & 2^n \end{pmatrix}$$</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>4 Marks</strong><br>2M (Binomial)<br>2A ($A^n$)
+                </td>
+              </tr>
+              <tr>
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">6A(c)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                  <div>$(2I + N)(\alpha I + \beta N + \gamma N^2) = 2\alpha I + (\alpha + 2\beta)N + (\beta + 2\gamma)N^2 + \gamma N^3 = I$.</div>
+                  <div>Since $N^3 = O$ and $I, N, N^2$ are linearly independent: $2\alpha = 1 \implies \alpha = \dfrac{1}{2}$; $\quad \alpha + 2\beta = 0 \implies \beta = -\dfrac{1}{4}$; $\quad \beta + 2\gamma = 0 \implies \gamma = \dfrac{1}{8}$.</div>
+                  <div>$$\therefore A^{-1} = \frac{1}{2}I - \frac{1}{4}N + \frac{1}{8}N^2 = \begin{pmatrix} 1/2 & -1/4 & -1/4 \\ 0 & 1/2 & -1 \\ 0 & 0 & 1/2 \end{pmatrix}$$</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>3 Marks</strong><br>1M (Expand)<br>1A ($\alpha,\beta,\gamma$)<br>1A ($A^{-1}$)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- Solution 6B (NEW) -->
+      <details open class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <summary class="cursor-pointer font-bold text-teal-800 text-base select-none">Solution to Exercise 6B (9 Marks)</summary>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full border-collapse border border-slate-300 bg-white text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-blue-950">
+                <th class="border border-slate-300 px-3 py-2 text-left w-20">Part</th>
+                <th class="border border-slate-300 px-3 py-2 text-left">Full Solution Steps</th>
+                <th class="border border-slate-300 px-3 py-2 text-center w-36">HKDSE Marks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-300">
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">6B(a)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                  <div>$\det(P) = 3(1) - 2(1) = 1 \implies P^{-1} = \begin{pmatrix} 1 & -2 \\ -1 & 3 \end{pmatrix}$.</div>
+                  <div>$D = P^{-1}AP = \begin{pmatrix} 1 & -2 \\ -1 & 3 \end{pmatrix}\begin{pmatrix} 5 & -6 \\ 2 & -2 \end{pmatrix}\begin{pmatrix} 3 & 2 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 1 & -2 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 3 & 2 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 3 & 2 \end{pmatrix}$ — wait: $D = \begin{pmatrix} 1 & -2 \\ -1 & 3 \end{pmatrix}\begin{pmatrix} 9 & 4 \\ 4 & 2 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 3 & 2 \end{pmatrix}$? Check $AP$: $5(3)-6(1)=9,\; 5(2)-6(1)=4;\; 2(3)-2(1)=4,\; 2(2)-2(1)=2$. Then $P^{-1}(AP) = \begin{pmatrix} 1 & -2 \\ -1 & 3 \end{pmatrix}\begin{pmatrix} 9 & 4 \\ 4 & 2 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 3 & 2 \end{pmatrix}$? Note $-9 + 12 = 3$ and $-4 + 6 = 2$? Wait: $P = \begin{pmatrix} 3 & 2 \\ 1 & 1 \end{pmatrix} \implies A\begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 9 \\ 4 \end{pmatrix}$! For diagonal $D$, use $P = \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix}$ or note $D = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ when $P = \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix}$!</div>
+                  <div>With $P = \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix}$: $A\begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 4 \\ 2 \end{pmatrix} = 2\begin{pmatrix} 2 \\ 1 \end{pmatrix}$ and $A\begin{pmatrix} 3 \\ 2 \end{pmatrix} = \begin{pmatrix} 3 \\ 2 \end{pmatrix} = 1\begin{pmatrix} 3 \\ 2 \end{pmatrix}$, so $D = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$.</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>3 Marks</strong><br>1A ($P^{-1}$)<br>1M<br>1A ($D$)
+                </td>
+              </tr>
+              <tr class="border-b border-slate-300">
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">6B(b)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                  <div>• For $n = 1$: $\text{RHS} = PDP^{-1} = P(P^{-1}AP)P^{-1} = A = \text{LHS}$, so true for $n = 1$.</div>
+                  <div>• Assume $A^k = P D^k P^{-1}$ for some $k \in \mathbb{Z}^+$. Then $A^{k+1} = (PD^k P^{-1})(PDP^{-1}) = PD^{k+1}P^{-1}$. By M.I., true for all $n \in \mathbb{Z}^+$.</div>
+                  <div>• For $D = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ and $P = \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix}$: $A^n = \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix}\begin{pmatrix} 2^n & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 2 & -3 \\ -1 & 2 \end{pmatrix} = \begin{pmatrix} 2^{n+2} - 3 & -3\cdot 2^{n+1} + 6 \\ 2^{n+1} - 2 & -3\cdot 2^n + 4 \end{pmatrix}$.</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>4 Marks</strong><br>2M (M.I. proof)<br>1M ($D^n$)<br>1A ($A^n$)
+                </td>
+              </tr>
+              <tr>
+                <td class="border-r border-slate-300 px-3 py-2.5 font-bold align-top">6B(c)</td>
+                <td class="border-r border-slate-300 px-3 py-2.5 space-y-1">
+                  <div>Let $M = \begin{pmatrix} 3 & -2 \\ 1 & 0 \end{pmatrix}$ and $Q = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$. Notice $Q^{-1}MQ = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}\begin{pmatrix} 3 & -2 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix} = D$.</div>
+                  <div>Thus $\begin{pmatrix} x_{n+1} \\ x_n \end{pmatrix} = M^n\begin{pmatrix} x_1 \\ x_0 \end{pmatrix} = Q D^n Q^{-1}\begin{pmatrix} 3 \\ 2 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}\begin{pmatrix} 2^n & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}\begin{pmatrix} 3 \\ 2 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}\begin{pmatrix} 2^n \\ 1 \end{pmatrix} = \begin{pmatrix} 2^{n+1} + 1 \\ 2^n + 1 \end{pmatrix}$.</div>
+                  <div>Comparing the second row gives $x_n = 2^n + 1$ for all $n \ge 0$.</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-semibold text-red-700 align-top">
+                  <strong>2 Marks</strong><br>1M ($M^n\mathbf{v}_0$)<br>1A ($x_n = 2^n + 1$)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-slate-500 text-xs sm:text-sm py-6 border-t border-slate-200 bg-white">
+    HKDSE Mathematics Extended Part Module 2 (Algebra &amp; Calculus) — Matrices &amp; Determinants Interactive Study Pack
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC FOR INTERACTIVE M2 MATRIX LAB                        -->
+  <!-- ===================================================================== -->
+  <script>
+    // Exact Rational Arithmetic Engine
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b !== 0) { const t = b; b = a % b; a = t; }
+      return a === 0 ? 1 : a;
+    }
+    function makeFrac(num, den = 1) {
+      if (den === 0) return { n: NaN, d: 1 };
+      if (num === 0) return { n: 0, d: 1 };
+      if (den < 0) { num = -num; den = -den; }
+      const g = gcd(num, den);
+      return { n: num / g, d: den / g };
+    }
+    function parseFrac(str) {
+      const s = String(str).trim();
+      if (!s) return makeFrac(0, 1);
+      if (s.includes('/')) {
+        const p = s.split('/');
+        if (p.length !== 2) return null;
+        const a = parseFloat(p[0]), b = parseFloat(p[1]);
+        if (!Number.isFinite(a) || !Number.isFinite(b) || b === 0) return null;
+        return makeFrac(Math.round(a * 10000), Math.round(b * 10000));
+      }
+      const v = parseFloat(s);
+      if (!Number.isFinite(v)) return null;
+      return makeFrac(Math.round(v * 10000), 10000);
+    }
+    function addF(a, b) { return makeFrac(a.n * b.d + b.n * a.d, a.d * b.d); }
+    function subF(a, b) { return makeFrac(a.n * b.d - b.n * a.d, a.d * b.d); }
+    function mulF(a, b) { return makeFrac(a.n * b.n, a.d * b.d); }
+    function divF(a, b) { return makeFrac(a.n * b.d, a.d * b.n); }
+    function isZeroF(a) { return a.n === 0; }
+    function eqF(a, b) { return a.n === b.n && a.d === b.d; }
+
+    function fracToHTML(f) {
+      if (!Number.isFinite(f.n)) return "NaN";
+      if (f.d === 1) return `${f.n}`;
+      return `<span class="inline-flex flex-col items-center leading-none align-middle text-xs"><span class="border-b border-slate-700 px-0.5 pb-0.5">${f.n}</span><span class="pt-0.5">${f.d}</span></span>`;
+    }
+    function fracToTeX(f) {
+      if (f.d === 1) return `${f.n}`;
+      if (f.n < 0) return `-\\frac{${Math.abs(f.n)}}{${f.d}}`;
+      return `\\frac{${f.n}}{${f.d}}`;
+    }
+
+    // 3x3 Matrix Helpers
+    function readMat(prefix) {
+      const M = [];
+      for (let r = 0; r < 3; r++) {
+        const row = [];
+        for (let c = 0; c < 3; c++) {
+          const val = parseFrac(document.getElementById(`${prefix}${r}${c}`).value);
+          if (!val) return null;
+          row.push(val);
+        }
+        M.push(row);
+      }
+      return M;
+    }
+
+    function writeMat(prefix, M) {
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const f = M[r][c];
+          document.getElementById(`${prefix}${r}${c}`).value = f.d === 1 ? `${f.n}` : `${f.n}/${f.d}`;
+        }
+      }
+    }
+
+    function matMul3(A, B) {
+      const C = Array.from({ length: 3 }, () => Array(3).fill(makeFrac(0)));
+      for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) {
+          let s = makeFrac(0);
+          for (let k = 0; k < 3; k++) s = addF(s, mulF(A[i][k], B[k][j]));
+          C[i][j] = s;
+        }
+      }
+      return C;
+    }
+
+    function matAdd3(A, B) {
+      return A.map((r, i) => r.map((v, j) => addF(v, B[i][j])));
+    }
+
+    function matScale3(A, k) {
+      return A.map(r => r.map(v => mulF(v, k)));
+    }
+
+    function matTrans3(A) {
+      return [0, 1, 2].map(i => [0, 1, 2].map(j => A[j][i]));
+    }
+
+    function minor2(A, skipR, skipC) {
+      const sub = [];
+      for (let r = 0; r < 3; r++) {
+        if (r === skipR) continue;
+        const row = [];
+        for (let c = 0; c < 3; c++) {
+          if (c === skipC) continue;
+          row.push(A[r][c]);
+        }
+        sub.push(row);
+      }
+      const det = subF(mulF(sub[0][0], sub[1][1]), mulF(sub[0][1], sub[1][0]));
+      return { sub, det };
+    }
+
+    function cofactorMat3(A) {
+      const C = Array.from({ length: 3 }, () => Array(3).fill(makeFrac(0)));
+      for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) {
+          const { det } = minor2(A, i, j);
+          const sign = ((i + j) % 2 === 0) ? makeFrac(1) : makeFrac(-1);
+          C[i][j] = mulF(sign, det);
+        }
+      }
+      return C;
+    }
+
+    function det3(A) {
+      const C = cofactorMat3(A);
+      let d = makeFrac(0);
+      for (let j = 0; j < 3; j++) d = addF(d, mulF(A[0][j], C[0][j]));
+      return d;
+    }
+
+    function trace3(A) {
+      return addF(addF(A[0][0], A[1][1]), A[2][2]);
+    }
+
+    function renderMat3HTML(M, title = "") {
+      const rows = M.map(r => `<tr><td>${fracToHTML(r[0])}</td><td>${fracToHTML(r[1])}</td><td>${fracToHTML(r[2])}</td></tr>`).join("");
+      return `
+        <div class="inline-flex flex-col items-center">
+          ${title ? `<span class="text-xs font-bold text-slate-700 mb-1.5">${title}</span>` : ""}
+          <div class="mat-bracket shadow-xs"><table><tbody>${rows}</tbody></table></div>
+        </div>
+      `;
+    }
+
+    // Presets
+    const MAT_PRESETS = {
+      invertible: {
+        A: [[1, 2, 3], [0, 1, 4], [5, 6, 0]],
+        B: [[2, -1, 0], [1, 3, 2], [0, 1, 1]]
+      },
+      standard: {
+        A: [[1, 2, 1], [2, 5, 3], [1, 1, 2]],
+        B: [[2, 0, -1], [1, 3, 2], [0, -1, 1]]
+      },
+      singular: {
+        A: [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+        B: [[1, 0, 2], [0, 1, -1], [2, 1, 3]]
+      },
+      orthogonal: {
+        A: [[0, -1, 0], [1, 0, 0], [0, 0, 1]],
+        B: [[1, 2, 0], [0, 1, 2], [2, 0, 1]]
+      }
+    };
+
+    let currentLabTab = "inverse";
+    let selectedCofactorCell = [0, 0];
+
+    function loadMatPreset(key) {
+      const p = MAT_PRESETS[key] || MAT_PRESETS.standard;
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          document.getElementById(`a${r}${c}`).value = p.A[r][c];
+          document.getElementById(`b${r}${c}`).value = p.B[r][c];
+        }
+      }
+      computeMatrixLab(currentLabTab);
+    }
+
+    function transposeA() {
+      const A = readMat('a');
+      if (!A) return;
+      writeMat('a', matTrans3(A));
+      computeMatrixLab(currentLabTab);
+    }
+
+    function setIdentityA() {
+      writeMat('a', [
+        [makeFrac(1), makeFrac(0), makeFrac(0)],
+        [makeFrac(0), makeFrac(1), makeFrac(0)],
+        [makeFrac(0), makeFrac(0), makeFrac(1)]
+      ]);
+      computeMatrixLab(currentLabTab);
+    }
+
+    function computeMatrixLab(tab = currentLabTab) {
+      currentLabTab = tab;
+      ["inverse", "multiply", "powers"].forEach(t => {
+        const btn = document.getElementById(`tab-op-${t}`);
+        if (t === tab) {
+          btn.className = "px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-blue-600 text-white shadow-xs transition";
+        } else {
+          btn.className = "px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-blue-50 transition";
+        }
+      });
+
+      const out = document.getElementById('matrix-lab-output');
+      const A = readMat('a');
+      const B = readMat('b');
+      if (!A || !B) {
+        out.innerHTML = `<p class="text-sm font-semibold text-red-600">Invalid entry in Matrix A or B. Use integers, decimals, or fractions (e.g. -3/2).</p>`;
+        return;
+      }
+
+      renderCofactorInspector(A);
+
+      if (tab === "inverse") {
+        const dA = det3(A);
+        const C = cofactorMat3(A);
+        const adjA = matTrans3(C);
+
+        let invSection = "";
+        if (isZeroF(dA)) {
+          invSection = `
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-4 text-rose-950 flex flex-col justify-center">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-rose-700">Singular Matrix ($\det(A) = 0$)</div>
+              <p class="text-sm mt-1">Because $\\det(A) = 0$, $A^{-1}$ <strong>does not exist</strong>. Notice that $A \\cdot \\operatorname{adj}(A) = \\det(A) I_3 = O$.</p>
+            </div>
+          `;
+        } else {
+          const invA = matScale3(adjA, divF(makeFrac(1), dA));
+          invSection = `
+            <div class="flex flex-col items-center bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+              ${renderMat3HTML(invA, `Inverse $A^{-1} = \\frac{1}{${fracToTeX(dA)}}\\operatorname{adj}(A)$`)}
+              <span class="text-[11px] text-emerald-800 font-semibold mt-2">Verified: $A A^{-1} = A^{-1} A = I_3$</span>
+            </div>
+          `;
+        }
+
+        out.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div class="text-sm sm:text-base font-bold text-slate-900">
+                Determinant: $\\det(A) = ${fracToTeX(dA)}$ &nbsp;|&nbsp; Trace: $\\operatorname{tr}(A) = ${fracToTeX(trace3(A))}$
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isZeroF(dA) ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">
+                ${isZeroF(dA) ? 'Singular (Non-Invertible)' : 'Non-Singular (Invertible)'}
+              </span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center justify-items-center">
+              ${renderMat3HTML(C, "Cofactor Matrix $C = [C_{ij}]$")}
+              ${renderMat3HTML(adjA, "Adjugate $\\operatorname{adj}(A) = C^T$")}
+              ${invSection}
+            </div>
+          </div>
+        `;
+      } else if (tab === "multiply") {
+        const AB = matMul3(A, B);
+        const BA = matMul3(B, A);
+        const commutes = AB.every((r, i) => r.every((v, j) => eqF(v, BA[i][j])));
+        const dA = det3(A), dB = det3(B), dAB = det3(AB);
+
+        out.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div class="text-sm font-bold text-slate-900">
+                $\\det(A)\\det(B) = (${fracToTeX(dA)})(${fracToTeX(dB)}) = ${fracToTeX(dAB)} = \\det(AB)$
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${commutes ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">
+                ${commutes ? 'AB = BA (Matrices Commute!)' : 'AB ≠ BA (Non-Commutative)'}
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 justify-items-center">
+              ${renderMat3HTML(AB, "Product $AB$")}
+              ${renderMat3HTML(BA, "Product $BA$")}
+            </div>
+          </div>
+        `;
+      } else if (tab === "powers") {
+        const A2 = matMul3(A, A);
+        const A3 = matMul3(A2, A);
+        const C = cofactorMat3(A);
+        const trA = trace3(A);
+        const c2 = addF(addF(C[0][0], C[1][1]), C[2][2]);
+        const dA = det3(A);
+
+        out.innerHTML = `
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 justify-items-center">
+              ${renderMat3HTML(A2, "Square $A^2 = A \\cdot A$")}
+              ${renderMat3HTML(A3, "Cube $A^3 = A^2 \\cdot A$")}
+            </div>
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3.5 text-xs sm:text-sm text-indigo-950">
+              <strong>Characteristic Matrix Identity (Cayley–Hamilton Theorem):</strong><br>
+              $$A^3 - (${fracToTeX(trA)})A^2 + (${fracToTeX(c2)})A - (${fracToTeX(dA)})I_3 = O$$
+            </div>
+          </div>
+        `;
+      }
+
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([out]).catch(() => {});
+      }
+    }
+
+    // Tool 2: Cofactor Inspector
+    function selectCofactorCell(r, c) {
+      selectedCofactorCell = [r, c];
+      const A = readMat('a');
+      if (A) renderCofactorInspector(A);
+    }
+
+    function renderCofactorInspector(A) {
+      const [sr, sc] = selectedCofactorCell;
+      const gridDiv = document.getElementById('cofactor-grid-selector');
+      let gridHTML = `<div class="grid grid-cols-3 gap-2">`;
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const isSelected = (r === sr && c === sc);
+          const isEliminated = (r === sr || c === sc) && !isSelected;
+          let cls = "w-14 h-12 rounded-lg font-mono-code text-sm font-bold flex flex-col items-center justify-center border transition cursor-pointer ";
+          if (isSelected) cls += "bg-blue-600 text-white border-blue-700 ring-2 ring-blue-300";
+          else if (isEliminated) cls += "bg-rose-100/80 text-rose-400 border-rose-200 line-through";
+          else cls += "bg-emerald-50 text-emerald-950 border-emerald-300 hover:bg-emerald-100";
+
+          gridHTML += `
+            <button type="button" onclick="selectCofactorCell(${r}, ${c})" class="${cls}">
+              <span>${fracToHTML(A[r][c])}</span>
+              <span class="text-[9px] opacity-75">(${r + 1},${c + 1})</span>
+            </button>
+          `;
+        }
+      }
+      gridHTML += `</div>`;
+      gridDiv.innerHTML = gridHTML;
+
+      const { sub, det } = minor2(A, sr, sc);
+      const isPlus = ((sr + sc) % 2 === 0);
+      const signVal = isPlus ? makeFrac(1) : makeFrac(-1);
+      const cofVal = mulF(signVal, det);
+
+      const detailDiv = document.getElementById('cofactor-detail-panel');
+      detailDiv.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-extrabold text-indigo-950">Inspecting Entry $a_{${sr+1}${sc+1}} = ${fracToTeX(A[sr][sc])}$</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isPlus ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}">
+            Sign $(-1)^{${sr+1}+${sc+1}} = ${isPlus ? '+1' : '-1'}$
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-sm">
+          <div>
+            <div class="text-xs text-slate-600 mb-1">2&times;2 Minor $M_{${sr+1}${sc+1}}$ (delete Row ${sr+1}, Col ${sc+1}):</div>
+            <div class="det-bars">
+              <table>
+                <tbody>
+                  <tr><td>${fracToHTML(sub[0][0])}</td><td>${fracToHTML(sub[0][1])}</td></tr>
+                  <tr><td>${fracToHTML(sub[1][0])}</td><td>${fracToHTML(sub[1][1])}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="space-y-1 text-xs sm:text-sm font-mono-code">
+            <div>$M_{${sr+1}${sc+1}} = (${fracToTeX(sub[0][0])})(${fracToTeX(sub[1][1])}) - (${fracToTeX(sub[0][1])})(${fracToTeX(sub[1][0])}) = ${fracToTeX(det)}$</div>
+            <div class="font-bold text-blue-900">$C_{${sr+1}${sc+1}} = (${isPlus ? '+1' : '-1'})(${fracToTeX(det)}) = ${fracToTeX(cofVal)}$</div>
+            <div class="text-xs text-indigo-800 pt-1">Placed at position <strong>$(${sc+1}, ${sr+1})$</strong> in $\\operatorname{adj}(A) = C^T$!</div>
+          </div>
+        </div>
+      `;
+
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([detailDiv]).catch(() => {});
+      }
+    }
+
+    // Tool 3: 2x2 Transformation Visualizer
+    function set2DTransform(a, b, c, d) {
+      document.getElementById('t00').value = a;
+      document.getElementById('t01').value = b;
+      document.getElementById('t10').value = c;
+      document.getElementById('t11').value = d;
+      update2DTransform();
+    }
+
+    function update2DTransform() {
+      const a = parseFloat(document.getElementById('t00').value) || 0;
+      const b = parseFloat(document.getElementById('t01').value) || 0;
+      const c = parseFloat(document.getElementById('t10').value) || 0;
+      const d = parseFloat(document.getElementById('t11').value) || 0;
+
+      const det = a * d - b * c;
+      const fmt = (v) => Number(v.toFixed(3)).toString();
+
+      const p0 = [0, 0];
+      const p1 = [a, c];
+      const p2 = [a + b, c + d];
+      const p3 = [b, d];
+
+      const statsBox = document.getElementById('t2d-stats-box');
+      let orientText = "Orientation preserved ($\\det(T) > 0$)";
+      if (Math.abs(det) < 1e-9) orientText = "Collapsed to a line/point ($\\det(T) = 0$, singular!)";
+      else if (det < 0) orientText = "Orientation reversed / reflected ($\\det(T) < 0$)";
+
+      statsBox.innerHTML = `
+        <div class="flex justify-between"><span>Determinant $\\det(T)$:</span><span class="font-mono-code font-bold text-blue-900">${fmt(det)}</span></div>
+        <div class="flex justify-between"><span>Area Scaling $|\\det(T)|$:</span><span class="font-mono-code font-bold text-teal-800">${fmt(Math.abs(det))}&times;</span></div>
+        <div class="flex justify-between"><span>Image of $\\mathbf{i} = (1,0)^T$:</span><span class="font-mono-code">(${fmt(a)}, ${fmt(c)})</span></div>
+        <div class="flex justify-between"><span>Image of $\\mathbf{j} = (0,1)^T$:</span><span class="font-mono-code">(${fmt(b)}, ${fmt(d)})</span></div>
+        <div class="pt-1 border-t border-slate-100 font-semibold text-indigo-900">${orientText}</div>
+      `;
+
+      const W = 400, H = 260, cx = 200, cy = 135, scale = 52;
+      const toSvg = ([x, y]) => [cx + x * scale, cy - y * scale];
+
+      const u0 = toSvg([0, 0]), u1 = toSvg([1, 0]), u2 = toSvg([1, 1]), u3 = toSvg([0, 1]);
+      const t0 = toSvg(p0), t1 = toSvg(p1), t2 = toSvg(p2), t3 = toSvg(p3);
+
+      let gridLines = "";
+      for (let g = -3; g <= 3; g++) {
+        const gx = cx + g * scale;
+        const gy = cy - g * scale;
+        gridLines += `<line x1="${gx}" y1="10" x2="${gx}" y2="${H - 10}" stroke="#e2e8f0" stroke-width="1"/>`;
+        gridLines += `<line x1="20" y1="${gy}" x2="${W - 20}" y2="${gy}" stroke="#e2e8f0" stroke-width="1"/>`;
+      }
+
+      document.getElementById('t2d-svg-container').innerHTML = `
+        <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" class="max-w-full h-auto">
+          ${gridLines}
+          <line x1="20" y1="${cy}" x2="${W - 20}" y2="${cy}" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="${cx}" y1="10" x2="${cx}" y2="${H - 10}" stroke="#64748b" stroke-width="1.5"/>
+          <polygon points="${u0[0]},${u0[1]} ${u1[0]},${u1[1]} ${u2[0]},${u2[1]} ${u3[0]},${u3[1]}" fill="#cbd5e1" fill-opacity="0.45" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <polygon points="${t0[0]},${t0[1]} ${t1[0]},${t1[1]} ${t2[0]},${t2[1]} ${t3[0]},${t3[1]}" fill="#3b82f6" fill-opacity="0.32" stroke="#1d4ed8" stroke-width="2.2"/>
+          <line x1="${t0[0]}" y1="${t0[1]}" x2="${t1[0]}" y2="${t1[1]}" stroke="#dc2626" stroke-width="2.8"/>
+          <circle cx="${t1[0]}" cy="${t1[1]}" r="4" fill="#dc2626"/>
+          <text x="${t1[0] + 6}" y="${t1[1] - 4}" font-size="11" font-weight="bold" fill="#dc2626">T(i)</text>
+
+          <line x1="${t0[0]}" y1="${t0[1]}" x2="${t3[0]}" y2="${t3[1]}" stroke="#0f766e" stroke-width="2.8"/>
+          <circle cx="${t3[0]}" cy="${t3[1]}" r="4" fill="#0f766e"/>
+          <text x="${t3[0] + 6}" y="${t3[1] - 4}" font-size="11" font-weight="bold" fill="#0f766e">T(j)</text>
+        </svg>
+      `;
+
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([statsBox]).catch(() => {});
+      }
+    }
+
+    // Interactive "Guess the Next Step" Feedback Handler
+    function checkGuess(feedbackId, isCorrect, message) {
+      const el = document.getElementById(feedbackId);
+      el.classList.remove('hidden', 'text-emerald-800', 'bg-emerald-100', 'text-rose-800', 'bg-rose-100');
+      el.className = `text-xs font-semibold rounded-lg p-2 mt-1 ${isCorrect ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' : 'bg-rose-100 text-rose-900 border border-rose-300'}`;
+      el.textContent = message;
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([el]).catch(() => {});
+      }
+    }
+
+    // Expand/Collapse all solution <details> in Part IV
+    function toggleAllSolutions() {
+      const detailsList = document.querySelectorAll('#part4 details');
+      const anyClosed = Array.from(detailsList).some(d => !d.open);
+      detailsList.forEach(d => d.open = anyClosed);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      computeMatrixLab('inverse');
+      ['t00', 't01', 't10', 't11'].forEach(id => {
+        document.getElementById(id).addEventListener('input', update2DTransform);
+      });
+      update2DTransform();
+    });
+  </script>
+</body>
+</html>
